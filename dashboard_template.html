@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Care Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a customer care analyst's brief to the CX director: finding first, then proof, then the fix.
+   PICTURE: the weekday x half-hour heatmap: the queue breaks at the same hours every week.
+   COLOUR: slate ground, sand paper. Series: teal, gold, purple (validated for colour blindness).
+   Blaze orange is reserved for "below target". Archivo titles, Inter text. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#14191c);--card:light-dark(#fffdf8,#1d2428);--ink:light-dark(#1b2226,#e9e6df);--mute:light-dark(#5c666b,#9aa5aa);--line:light-dark(#ddd6c8,#2e383d);--blaze:#e8561f;--slate:#1f2a30;
+--c0:#0088a3;--c1:#a87b00;--c2:#8c5cc4;--base:light-dark(#9aa3a7,#6d787d);--good:light-dark(#0088a3,#2fb3cc)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--slate);color:#f4f1ea;position:relative;overflow:hidden}
+header svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
+header .wrap{position:relative}
+.eyebrow{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f2a65a;margin:0 0 10px}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,50px);max-width:24ch}h2{font-size:clamp(21px,2.5vw,29px)}h3{font-size:18px}
+.lede{max-width:70ch;color:#cfd6d9;margin:0 0 28px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{border-top:3px solid #3c4b52;padding-top:10px}.kpi.hot{border-color:var(--blaze)}
+.kpi b{display:block;font:800 clamp(26px,3.2vw,38px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.kpi span{color:#b8c2c6;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,28px);margin-bottom:22px}
+.note{color:var(--mute);font-size:14px;margin:.2em 0 1em}
+.fig{position:relative;height:300px}.fig.tall{height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--base) 0 4px,transparent 4px 7px)!important}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
+.grid2>.card{margin-bottom:0}.gap{height:22px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) 1fr 5.5em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bar .t{height:14px;background:var(--line);border-radius:4px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:0 4px 4px 0}
+.bar .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{color:var(--blaze);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filters button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 15px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters .sep{width:1px;background:var(--line);margin:4px 6px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blaze);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 16px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 14px}.tile b{display:block;font:800 26px/1.15 Archivo,sans-serif}.tile span{color:var(--mute);font-size:13px}
+.heat{display:grid;grid-template-columns:3.2em repeat(24,1fr);gap:2px;font-size:12px}
+.heat div{height:30px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.heat .h{background:none;color:var(--mute);justify-content:flex-start}.heat .x{background:none;color:var(--mute);height:18px}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:10px}.scale span.g{height:10px;width:220px;border-radius:3px}
+.tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 18px #0003;z-index:9;display:none;max-width:260px}
+.tip b{font-weight:600}.tip i{display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:3px}
+ol.fix{padding-left:1.2em;max-width:76ch}ol.fix li{margin-bottom:.9em}
+a{color:inherit}details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.scroll{overflow-x:auto}td.nw{white-space:nowrap}footer{color:var(--mute);font-size:14px}
+@media(max-width:700px){.heat{grid-template-columns:2.6em repeat(24,1fr);gap:1px}.heat div{height:22px;font-size:0}.heat .h,.heat .x{font-size:11px}}
+</style></head>
+<body>
+<header class="band">
+  <svg class="topo" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="topo"></svg>
+  <div class="wrap">
+    <p class="eyebrow">Customer care analytics · Larchwood, Tidepool, Scree</p>
+    <h1 id="title"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<main class="band"><div class="wrap">
+  <section class="card">
+    <h2 id="h-trend"></h2>
+    <p class="note">Contacts per period by brand (phone, chat and email), and phone and chat service level against the 80% in 30 seconds goal.</p>
+    <div class="filters" id="grain" role="group" aria-label="Time grain"></div>
+    <div class="grid2">
+      <div><h3>Contacts</h3><div class="legend" id="lg-vol"></div><div class="fig" id="f-vol"></div></div>
+      <div><h3>Service level</h3><div class="legend" id="lg-sl"></div><div class="fig" id="f-sl"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The phone queue breaks at the same hours every week</h2>
+    <p class="note">Phone service level by weekday and half hour, last 26 weeks. Orange is below the 80% goal, teal is at or above it. Hover a cell for volume.</p>
+    <div class="scroll"><div class="heat" id="heat" role="img" aria-label="Heatmap of phone service level by weekday and half hour"></div></div>
+    <div class="scale"><span>20%</span><span class="g" id="heat-scale"></span><span>80% goal</span><span>100%</span></div>
+  </section>
+
+  <section class="card">
+    <h2 id="h-staff"></h2>
+    <p class="note">Average agents on the queue per half hour, 8 weeks before Black Friday 2026. "Needed" is Erlang C at 80/30 on the volume that actually came in. "Rebalanced" moves the same agent hours each day to where the volume is.</p>
+    <div class="tiles" id="staff-tiles"></div>
+    <div class="filters" id="staff-f" role="group" aria-label="Channel and weekday"></div>
+    <div class="legend" id="lg-staff"></div>
+    <div class="fig tall" id="f-staff"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>The forecast is accurate enough to schedule from</h2>
+      <p class="note">Daily contacts, 9 weeks held out (Sep 28 to Nov 29, 2026). Forecast = same weekday last year x recent growth. Baseline = same weekday last week.</p>
+      <div class="tiles" id="fc-tiles"></div>
+      <div class="filters" id="fc-f" role="group" aria-label="Channel"></div>
+      <div class="legend" id="lg-fc"></div>
+      <div class="fig" id="f-fc"></div>
+    </section>
+    <section class="card">
+      <h2 id="h-next"></h2>
+      <p class="note">Forecast for Dec 1 to 7, 2026, spread over the day with the last 8 weeks' pattern and staffed with Erlang C. Scheduled hours include the 90% adherence allowance. Peak agents = phone + chat at the busiest half hour. Last year's Dec 8-19 carrier delay (measured lift in the method notes) is taken out of the base first. Rostered = today's normal-week schedule. The Excel calculator has every half hour.</p>
+      <div class="scroll"><table><thead><tr><th>Day</th><th class="n">Phone calls</th><th class="n">Chats</th><th class="n">Peak agents</th><th class="n">Hours needed</th><th class="n">Rostered</th></tr></thead><tbody id="next"></tbody></table></div>
+    </section>
+  </div>
+  <div class="gap"></div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2 id="h-reasons"></h2>
+      <p class="note">Last 12 months, all channels. FCR = resolved on the first contact. CSAT = satisfied survey answers.</p>
+      <div class="scroll"><table><thead><tr><th>Reason</th><th style="width:34%">Share of contacts</th><th class="n">FCR</th><th class="n">CSAT</th></tr></thead><tbody id="reasons"></tbody></table></div>
+    </section>
+    <section class="card">
+      <h2 id="h-csat"></h2>
+      <p class="note">Every phone and chat day, grouped by that day's service level, with the satisfaction rate of its surveys.</p>
+      <div id="csat"></div>
+    </section>
+  </div>
+  <div class="gap"></div>
+
+  <section class="card">
+    <h2 id="h-war"></h2>
+    <p class="note">Warranty claims per 100 units, by the month the unit was sold (cohorts with 6+ months on the market).</p>
+    <div class="grid2">
+      <div><div class="legend" id="lg-war"></div><div class="fig" id="f-war"></div></div>
+      <div>
+        <h3>Highest claim rates</h3>
+        <div class="scroll"><table><thead><tr><th>Product</th><th>Brand</th><th class="n">Per 100</th><th class="n">Claims</th><th class="n">Cost</th></tr></thead><tbody id="war"></tbody></table></div>
+        <p class="note" id="defects"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Brand scorecard</h2>
+      <p class="note">Last 12 months. AHT = average handle time.</p>
+      <div class="scroll"><table><thead><tr><th>Brand</th><th class="n">Contacts</th><th class="n">Service level</th><th class="n">Abandon</th><th class="n">AHT</th><th class="n">FCR</th><th class="n">CSAT</th></tr></thead><tbody id="brands"></tbody></table></div>
+    </section>
+    <section class="card">
+      <h2 id="h-adh"></h2>
+      <p class="note">Last 13 weeks. Goal 90%: on the queue when the schedule says so. Agent IDs only.</p>
+      <div id="adh"></div>
+    </section>
+  </div>
+  <div class="gap"></div>
+
+  <section class="card">
+    <h2>What to do next</h2>
+    <ol class="fix" id="fix"></ol>
+  </section>
+
+  <section class="card">
+    <h2>How it was built</h2>
+    <details><summary>Data</summary><p>Two years (Dec 2024 to Nov 2026) of simulated data for three fictional brands sharing one care team, with a fixed seed so every number reproduces. The files match real exports: ACD half-hour stats, the staffing roster, email queue, contact reasons with surveys, weekly agent adherence, units sold, and warranty claims. <code>generate_data.py</code> builds them.</p></details>
+    <details><summary>SQL</summary><p><code>analysis.sql</code> holds 12 named SQLite queries: the monthly scorecard, daily roll-ups, the heatmap, brand KPIs, contact reasons, CSAT by service level band, email response, warranty claim rates and cohorts, and adherence. Rates are always summed numerator over summed denominator, never an average of averages.</p></details>
+    <details><summary>Erlang C staffing</summary><p>Traffic A = contacts x AHT / 1800 seconds. The chance a contact waits is Erlang C(N, A); service level = 1 - P(wait) x e^(-(N - A) x 30 / AHT). Agents needed = the smallest N that reaches 80%. <code>erlang.py</code> checks itself against the textbook factorial formula.</p></details>
+    <details><summary>Forecast</summary><p>Daily contacts = same weekday 364 days earlier x growth (last 8 weeks vs the same 8 weeks a year before). It was scored on 9 held-out weeks with WAPE (total absolute error / total contacts) against a same-weekday-last-week baseline. Days are split into half hours with the last 8 weeks' pattern for each weekday. One-off events are logged and removed from the base before it is reused: the Dec 2025 carrier delay ran <span id="evl"></span> above forecast.</p></details>
+  </section>
+
+  <footer>
+    <p>Built with Python (pandas), SQL (SQLite), Excel and plain HTML/SVG by Anthony Granados. The brands and numbers are simulated; the methods (Erlang C, service level, WAPE, cohort claim rates) are the ones used on real contact center and warranty data.
+    <a href="https://github.com/anthony99-netizen/customer-care-analytics">Code, SQL and the Excel staffing calculator on GitHub</a>.</p>
+  </footer>
+</div></main>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+{
+const D = /*DATA*/null;
+const K = D.kpi, S = D.staffing, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (n, d = 0) => (n * 100).toFixed(d) + '%';
+const num = n => Math.round(n).toLocaleString('en-US');
+const kfmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? +(n / 1e3).toFixed(1) + 'K' : num(n);
+const usd = n => '$' + num(n);
+const BR = ['Larchwood', 'Tidepool', 'Scree'], CH = ['phone', 'chat'];
+const colB = b => `var(--c${BR.indexOf(b)})`, colC = c => c === 'phone' ? 'var(--c0)' : 'var(--c2)';
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const tip = $('tip');
+const showTip = (e, html) => { tip.innerHTML = html; tip.style.display = 'block'; const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(innerWidth - r.width - 8, e.clientX + 14) + 'px'; tip.style.top = Math.max(8, e.clientY - r.height - 12) + 'px'; };
+const hideTip = () => tip.style.display = 'none';
+
+// ---------- header ----------
+const growth = K.contacts_12m / K.contacts_prev - 1;
+$('title').textContent = `Phone service level fell to ${pct(K.phone.sl)} while contacts grew ${pct(growth)}`;
+$('lede').textContent = `Two years of contact center and warranty data for three outdoor brands. The roster puts the same number of agents on every half hour and was never resized for growth, so the morning peak waits and ${pct(K.phone.ab)} of callers hang up. Rebalancing the hours the team already has recovers most of the gap; the rest is ${S.phone.fte_gap + S.chat.fte_gap} FTE.`;
+$('kpis').innerHTML = [
+  [kfmt(K.contacts_12m), `contacts, last 12 months (+${pct(growth)})`],
+  [pct(K.phone.sl), `phone answered in 30 s (goal 80%, was ${pct(K.phone_prev.sl)})`, 1],
+  [pct(K.phone.ab), `phone callers who hung up (was ${pct(K.phone_prev.ab)})`, 1],
+  [pct(K.csat), 'satisfied survey answers'],
+  [pct(K.email_24h), 'emails answered within 24 hours'],
+].map(([b, s, hot]) => `<div class="kpi${hot ? ' hot' : ''}"><b>${b}</b><span>${s}</span></div>`).join('');
+$('topo').innerHTML = Array.from({length: 14}, (_, i) => { const r = 40 + i * 34;
+  return `<ellipse cx="930" cy="250" rx="${r * 1.5}" ry="${r}" fill="none" stroke="#f4f1ea" stroke-width="1.5" transform="rotate(${-12 + i} 930 250)"/>`; }).join('');
+
+// ---------- generic line chart with crosshair tooltip ----------
+// series: [{name, color, values[], dash?, width?}], labels[]: x categories, opts: {fmt, max, min, target, tick(i)->label|null, tipTitle(i)}
+function lineChart(host, labels, series, o) {
+  host.innerHTML = '<svg role="img"></svg>';
+  const svg = host.firstChild; svg.setAttribute('aria-label', o.aria || '');
+  const draw = () => {
+    const W = host.clientWidth, H = host.clientHeight, pl = 46, pr = 10, pt = 10, pb = 26, iw = W - pl - pr, ih = H - pt - pb;
+    const all = series.flatMap(s => s.values).filter(v => v != null);
+    const lo = o.min ?? 0, hiRaw = o.max ?? Math.max(...all, o.target ?? 0) * 1.08;
+    const step = niceStep((hiRaw - lo) / 4), hi = lo + Math.ceil((hiRaw - lo) / step) * step;
+    const x = i => pl + (labels.length < 2 ? iw / 2 : i / (labels.length - 1) * iw), y = v => pt + ih - (v - lo) / (hi - lo) * ih;
+    let s = '';
+    for (let v = lo; v <= hi + 1e-9; v += step) s += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${o.fmt(v, true)}</text>`;
+    labels.forEach((l, i) => { const t = o.tick(i, iw); if (t) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(t)}</text>`; });
+    if (o.target != null) s += `<line x1="${pl}" x2="${W - pr}" y1="${y(o.target)}" y2="${y(o.target)}" stroke="var(--ink)" stroke-dasharray="2 4" opacity=".6"/><text x="${W - pr}" y="${y(o.target) - 6}" text-anchor="end" font-size="12" fill="var(--ink)">goal ${o.fmt(o.target)}</text>`;
+    series.forEach(se => {
+      let d = '', pen = false;
+      se.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1); pen = true; });
+      s += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.width || 2}" stroke-linejoin="round" stroke-linecap="round"${se.dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+    });
+    s += `<line id="xh" y1="${pt}" y2="${pt + ih}" stroke="var(--mute)" opacity="0"/><g id="dots"></g><rect x="${pl}" y="${pt}" width="${iw}" height="${ih}" fill="transparent"/>`;
+    svg.innerHTML = s;
+    const xh = svg.querySelector('#xh'), dots = svg.querySelector('#dots'), hit = svg.lastChild;
+    hit.onpointermove = e => {
+      const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(labels.length - 1, Math.round((e.clientX - r.left - pl) / iw * (labels.length - 1))));
+      xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('opacity', 1);
+      dots.innerHTML = series.map(se => se.values[i] == null ? '' : `<circle cx="${x(i)}" cy="${y(se.values[i])}" r="4" fill="${se.color}" stroke="var(--card)" stroke-width="2"/>`).join('');
+      showTip(e, `<b>${esc(o.tipTitle ? o.tipTitle(i) : labels[i])}</b><br>` + series.map(se => se.values[i] == null ? '' : `<i style="background:${se.color}"></i>${esc(se.name)}: ${o.fmt(se.values[i])}`).filter(Boolean).join('<br>'));
+    };
+    hit.onpointerleave = () => { xh.setAttribute('opacity', 0); dots.innerHTML = ''; hideTip(); };
+  };
+  new ResizeObserver(draw).observe(host);
+}
+function niceStep(raw) { const p = 10 ** Math.floor(Math.log10(raw)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+const legend = (el, items) => $(el).innerHTML = items.map(([n, c, dash]) => `<span><i class="${dash ? 'dash' : ''}" style="background:${c}"></i>${esc(n)}</span>`).join('');
+const toggles = (el, groups, onChange) => {
+  const state = Object.fromEntries(groups.map(g => [g.key, g.value]));
+  const render = () => { $(el).innerHTML = groups.map((g, gi) => (gi ? '<span class="sep" aria-hidden="true"></span>' : '') + g.opts.map(([v, l]) => `<button type="button" data-k="${g.key}" data-v="${v}" aria-pressed="${state[g.key] === v}">${l}</button>`).join('')).join(''); };
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state[b.dataset.k] = b.dataset.v; render(); onChange(state); });
+  render(); onChange(state);
+};
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ---------- trend: daily / weekly / monthly ----------
+$('h-trend').textContent = `Contacts grew ${pct(growth)}; the schedule didn't, and service level slid`;
+const keyOf = (d, g) => { if (g === 'day') return d; if (g === 'month') return d.slice(0, 7);
+  const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - (t.getUTCDay() + 6) % 7); return t.toISOString().slice(0, 10); };
+const fmtKey = (k, g) => g === 'month' ? `${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}` : (g === 'week' ? 'Week of ' : '') + new Date(k + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
+legend('lg-vol', BR.map(b => [b, colB(b)])); legend('lg-sl', CH.map(c => [cap(c), colC(c)]));
+toggles('grain', [{key: 'g', value: 'week', opts: [['day', 'Daily'], ['week', 'Weekly'], ['month', 'Monthly']]}], ({g}) => {
+  const vol = {}, sl = {};
+  D.daily_volume.forEach(r => { const k = keyOf(r.date, g); (vol[k] ??= {})[r.brand] = ((vol[k] ?? {})[r.brand] || 0) + r.contacts; });
+  D.daily_sl.forEach(r => { const k = keyOf(r.date, g); const o = ((sl[k] ??= {})[r.channel] ??= [0, 0]); o[0] += r.answered_30s; o[1] += r.offered; });
+  let keys = Object.keys(vol).sort(); if (g === 'week') keys = keys.slice(1, -1); // drop partial first/last weeks
+  const tick = (i, iw) => { const k = keys[i], every = Math.ceil(keys.length / Math.max(3, iw / 90));
+    if (g === 'month') return i % Math.max(1, Math.round(every)) === 0 ? `${MON[+k.slice(5, 7) - 1]} ${k.slice(2, 4)}` : null;
+    const prev = keys[i - 1]; return (!prev || prev.slice(0, 7) !== k.slice(0, 7)) && ['01', '04', '07', '10'].includes(k.slice(5, 7)) ? `${MON[+k.slice(5, 7) - 1]} ${k.slice(2, 4)}` : null; };
+  const title = i => fmtKey(keys[i], g);
+  lineChart($('f-vol'), keys, BR.map(b => ({name: b, color: colB(b), values: keys.map(k => vol[k][b] || 0), width: g === 'day' ? 1.2 : 2})),
+    {fmt: (v, ax) => ax ? kfmt(v) : num(v), tick, tipTitle: title, aria: 'Line chart of contacts by brand'});
+  lineChart($('f-sl'), keys, CH.map(c => ({name: cap(c), color: colC(c), values: keys.map(k => sl[k][c] ? sl[k][c][0] / sl[k][c][1] : null), width: g === 'day' ? 1.2 : 2})),
+    {fmt: v => pct(v), min: 0, max: 1, target: .8, tick, tipTitle: title, aria: 'Line chart of service level by channel'});
+});
+
+// ---------- heatmap ----------
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], order = [1, 2, 3, 4, 5, 6, 0];
+const ints = [...new Set(D.heatmap.map(r => r.interval))];
+const hc = v => { // diverging: blaze below the goal, teal at/above it, pale at the goal
+  if (v < .8) { const t = Math.min(1, (.8 - v) / .6); return `color-mix(in oklab, var(--blaze) ${Math.round(15 + 85 * t)}%, var(--card))`; }
+  const t = Math.min(1, (v - .8) / .2); return `color-mix(in oklab, var(--c0) ${Math.round(15 + 85 * t)}%, var(--card))`; };
+const hm = Object.fromEntries(D.heatmap.map(r => [r.weekday + r.interval, r]));
+let hh = '<div class="h"></div>' + ints.map((t, i) => `<div class="x">${i % 4 === 0 ? (+t.slice(0, 2) % 12 || 12) + (+t.slice(0, 2) < 12 ? 'a' : 'p') : ''}</div>`).join('');
+order.forEach(w => { hh += `<div class="h">${DAYS[w]}</div>` + ints.map(t => { const r = hm[w + t];
+  return `<div data-t="${esc(DAYS[w] + ' ' + t)}" data-v="${r.service_level}" data-o="${r.avg_offered}" style="background:${hc(r.service_level)};color:${r.service_level < .45 || r.service_level > .93 ? '#fff' : 'var(--ink)'}">${Math.round(r.service_level * 100)}</div>`; }).join(''); });
+$('heat').innerHTML = hh;
+$('heat').onpointermove = e => { const c = e.target.closest('[data-v]'); if (!c) return hideTip();
+  showTip(e, `<b>${c.dataset.t}</b><br>Service level ${pct(+c.dataset.v)}<br>${num(+c.dataset.o)} calls per half hour on average`); };
+$('heat').onpointerleave = hideTip;
+$('heat-scale').style.background = `linear-gradient(90deg, ${hc(.2)}, ${hc(.79)}, ${hc(.8)}, ${hc(1)})`;
+
+// ---------- staffing ----------
+$('h-staff').textContent = `Moving hours, not hiring, lifts phone service level from ${pct(S.phone.sl_now)} to ${pct(S.phone.sl_realloc)}`;
+$('staff-tiles').innerHTML = [
+  [`${pct(S.phone.sl_now)} → ${pct(S.phone.sl_realloc)}`, 'phone service level, same hours rebalanced'],
+  [`${pct(S.chat.sl_now)} → ${pct(S.chat.sl_realloc)}`, 'chat service level, same hours rebalanced'],
+  [`${S.phone.fte_gap} FTE`, `phone hiring to reach 80% (${num(S.phone.hours_need)} vs ${num(S.phone.hours_have)} h/week)`],
+  [`${S.chat.fte_gap} FTE`, `chat hiring to reach 80% (${num(S.chat.hours_need)} vs ${num(S.chat.hours_have)} h/week)`],
+].map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+legend('lg-staff', [['Needed (Erlang C)', 'var(--blaze)'], ['On queue today', 'var(--base)', 1], ['Rebalanced, same hours', 'var(--c0)']]);
+const WD = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+toggles('staff-f', [{key: 'c', value: 'phone', opts: [['phone', 'Phone'], ['chat', 'Chat']]}, {key: 'w', value: '0', opts: WD.map((d, i) => [String(i), d])}], ({c, w}) => {
+  const rows = D.profile.filter(r => r.channel === c && r.weekday === +w), labels = rows.map(r => r.interval);
+  lineChart($('f-staff'), labels, [
+    {name: 'Needed (Erlang C)', color: 'var(--blaze)', values: rows.map(r => r.required)},
+    {name: 'On queue today', color: 'var(--base)', values: rows.map(r => r.available_agents), dash: 1},
+    {name: 'Rebalanced', color: 'var(--c0)', values: rows.map(r => r.realloc)}],
+    {fmt: (v, ax) => ax ? num(v) : v.toFixed(1) + ' agents', tick: (i, iw) => i % (iw < 500 ? 4 : 2) === 0 ? labels[i] : null, aria: 'Agents needed vs on queue by half hour'});
+});
+
+// ---------- forecast ----------
+const A = D.accuracy;
+$('fc-tiles').innerHTML = [[pct(A.model_wape, 1), 'forecast error (WAPE)'], [pct(A.naive_wape, 1), 'baseline error'], [`+${pct(A.growth.phone - 1)}`, 'year-over-year growth used']]
+  .map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+legend('lg-fc', [['Actual', 'var(--ink)'], ['Forecast', 'var(--c0)'], ['Baseline', 'var(--base)', 1]]);
+toggles('fc-f', [{key: 'c', value: 'phone', opts: [['phone', 'Phone'], ['chat', 'Chat']]}], ({c}) => {
+  const rows = D.forecast.filter(r => r.channel === c), labels = rows.map(r => r.date);
+  lineChart($('f-fc'), labels, [{name: 'Actual', color: 'var(--ink)', values: rows.map(r => r.actual)},
+    {name: 'Forecast', color: 'var(--c0)', values: rows.map(r => r.forecast)}, {name: 'Baseline', color: 'var(--base)', values: rows.map(r => r.naive), dash: 1}],
+    {fmt: (v, ax) => ax ? kfmt(v) : num(v), tick: i => { const d = new Date(labels[i] + 'T00:00:00Z'); return d.getUTCDay() === 1 && d.getUTCDate() <= 7 || i === 0 ? d.toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) : null; },
+     tipTitle: i => new Date(labels[i] + 'T00:00:00Z').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC'}), aria: 'Forecast vs actual daily contacts'});
+});
+$('evl').textContent = pct(A.event_lift['Carrier delay'] - 1);
+const nw = D.next_week, needH = nw.reduce((a, r) => a + r.need_hours, 0), haveH = nw.reduce((a, r) => a + r.roster_hours, 0);
+$('h-next').textContent = `Cyber week needs ${(needH / haveH).toFixed(1)}x the normal roster`;
+const byDay = {}; nw.forEach(r => (byDay[r.date] ??= {day: r.day})[r.channel] = r);
+$('next').innerHTML = Object.entries(byDay).map(([d, o]) => { const need = o.phone.need_hours + o.chat.need_hours, have = o.phone.roster_hours + o.chat.roster_hours;
+  return `<tr><td class="nw">${esc(o.day)} ${new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}</td><td class="n">${num(o.phone.forecast)}</td><td class="n">${num(o.chat.forecast)}</td><td class="n">${o.phone.need_peak} + ${o.chat.need_peak}</td><td class="n">${num(need)}</td><td class="n${have < need ? ' bad' : ''}">${num(have)}</td></tr>`; }).join('');
+
+// ---------- reasons + CSAT ----------
+$('h-reasons').textContent = `"Where is my order?" is ${pct(K.wismo_share)} of all contacts`;
+const rmax = Math.max(...D.reasons.map(r => r.share));
+$('reasons').innerHTML = D.reasons.map(r => `<tr><td>${esc(r.reason)}</td><td><div class="bar" style="grid-template-columns:1fr 3.2em;margin:2px 0"><span class="t"><i style="width:${r.share / rmax * 100}%;background:var(--c0)"></i></span><span class="v">${pct(r.share)}</span></div></td><td class="n${r.fcr < .7 ? ' bad' : ''}">${pct(r.fcr)}</td><td class="n${r.csat < .7 ? ' bad' : ''}">${pct(r.csat)}</td></tr>`).join('');
+$('h-csat').textContent = `Long waits cost ${Math.round((K.csat_high - K.csat_low) * 100)} points of satisfaction`;
+$('csat').innerHTML = D.csat_by_sl.map(r => `<div class="bar" style="grid-template-columns:8em 1fr 4em"><span>SL ${esc(r.sl_band.slice(2))}<br><span class="note">${r.days} days</span></span><span class="t" style="height:22px"><i style="width:${r.csat * 100}%;background:${r.sl_band.startsWith('4') ? 'var(--c0)' : 'var(--blaze)'};opacity:${r.sl_band.startsWith('4') ? 1 : .55 + .15 * (+r.sl_band[0])}"></i></span><span class="v"><b>${pct(r.csat)}</b></span></div>`).join('') +
+  `<p class="note">Satisfaction rises with every step of service level. Days that hit the 80% goal score ${pct(K.csat_high)}; days under 50% score ${pct(K.csat_low)}.</p>`;
+
+// ---------- warranty ----------
+$('h-war').textContent = `Merino Zip Hoodie claims tripled after April 2025 (${K.hoodie_rate_before} to ${K.hoodie_rate_after} per 100)`;
+legend('lg-war', [['Merino Zip Hoodie', 'var(--blaze)'], ['Other Larchwood', 'var(--c0)']]);
+const wm = [...new Set(D.warranty_cohort.map(r => r.month))];
+const wv = g => wm.map(m => (D.warranty_cohort.find(r => r.month === m && r.grp === g) || {}).claims_per_100 ?? null);
+lineChart($('f-war'), wm, [{name: 'Merino Zip Hoodie', color: 'var(--blaze)', values: wv('Merino Zip Hoodie')}, {name: 'Other Larchwood', color: 'var(--c0)', values: wv('Other Larchwood')}],
+  {fmt: v => v.toFixed(1), min: 0, tick: i => ['01', '04', '07', '10'].includes(wm[i].slice(5)) ? `${MON[+wm[i].slice(5) - 1]} ${wm[i].slice(2, 4)}` : null,
+   tipTitle: i => `Sold ${MON[+wm[i].slice(5) - 1]} ${wm[i].slice(0, 4)} (claims per 100)`, aria: 'Warranty claims per 100 units by month sold'});
+$('war').innerHTML = D.warranty_products.slice(0, 7).map(r => `<tr><td>${esc(r.product)}</td><td>${esc(r.brand)}</td><td class="n${r.sku === 'LW-01' ? ' bad' : ''}">${r.claims_per_100.toFixed(2)}</td><td class="n">${num(r.claims)}</td><td class="n">${usd(r.cost)}</td></tr>`).join('');
+const hd = p => D.hoodie_defects.filter(r => r.period === p), share = p => { const a = hd(p), t = a.reduce((s, r) => s + r.claims, 0), z = a.find(r => r.defect === 'Zipper failure'); return z ? z.claims / t : 0; };
+$('defects').textContent = `Zipper failures were ${pct(share('Before Apr 2025'))} of hoodie claims before April 2025 and ${pct(share('From Apr 2025'))} after, which points to the zipper, not the fabric.`;
+
+// ---------- brands + adherence ----------
+$('brands').innerHTML = D.brand_kpis.map(r => `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${colB(r.brand)}"></i>${esc(r.brand)}</td><td class="n">${num(r.contacts)}</td><td class="n${r.service_level < .8 ? ' bad' : ''}">${pct(r.service_level)}</td><td class="n">${pct(r.abandon_rate)}</td><td class="n">${Math.floor(r.aht_sec / 60)}:${String(Math.round(r.aht_sec % 60)).padStart(2, '0')}</td><td class="n">${pct(r.fcr)}</td><td class="n">${pct(r.csat)}</td></tr>`).join('');
+$('h-adh').textContent = `${K.low_adherence} of ${K.agents} agents are well under the adherence goal`;
+const lowA = D.adherence.filter(r => r.adherence < .88);
+$('adh').innerHTML = lowA.map(r => `<div class="bar" style="grid-template-columns:6.5em 1fr 4em"><span>${esc(r.agent_id)} · ${esc(r.team)}</span><span class="t"><i style="width:${r.adherence * 100}%;background:var(--blaze)"></i></span><span class="v">${pct(r.adherence, 1)}</span></div>`).join('') +
+  `<p class="note">The other ${K.agents - lowA.length} agents average ${pct(D.adherence.filter(r => r.adherence >= .88).reduce((a, r) => a + r.adherence, 0) / (K.agents - lowA.length), 1)}. Team average ${pct(K.team_adherence, 1)}. A short coaching check-in with these ${lowA.length} is cheaper than a new hire.</p>`;
+
+// ---------- recommendations ----------
+$('fix').innerHTML = [
+  `<b>Rebuild the roster around the intraday curve.</b> Shift start times so more agents are on from 9:30 to 11:30 and 1:30 to 3:30, fewer after 5 pm. With the same hours, phone service level goes from ${pct(S.phone.sl_now)} to about ${pct(S.phone.sl_realloc)} and chat reaches ${pct(S.chat.sl_realloc)}.`,
+  `<b>Add about ${(S.phone.fte_gap + S.chat.fte_gap).toFixed(1)} FTE for growth</b> (${S.phone.fte_gap} phone, ${S.chat.fte_gap} chat). Contacts grew ${pct(growth)} in a year and the roster was sized on the year before. Re-forecast monthly from now on.`,
+  `<b>Staff Cyber week from the forecast.</b> It needs ${(needH / haveH).toFixed(1)}x the normal roster's hours: book overtime and seasonal agents now. The Excel calculator gives the agents needed for every half hour.`,
+  `<b>Send proactive shipping updates.</b> Order status is ${pct(K.wismo_share)} of contacts. If texts and emails at ship and delay points deflect ${pct(K.deflect)} of them (an assumption to test with an A/B rollout by brand), that's ${num(K.wismo_saved)} fewer contacts and about ${num(K.wismo_hours)} agent hours a year.`,
+  `<b>Escalate the hoodie zipper to the Larchwood product team.</b> Claims went from ${K.hoodie_rate_before} to ${K.hoodie_rate_after} per 100 units sold after April 2025, mostly zipper failures. At this rate it costs about ${usd(K.hoodie_excess)} more in the next 12 months than the old zipper did, plus the contacts each claim creates.`,
+  `<b>Coach the ${K.low_adherence} agents under the adherence goal</b>, and protect the morning peak from meetings and training.`,
+].map(t => `<li>${t}</li>`).join('');
+}
+</script>
+</body>
+</html>

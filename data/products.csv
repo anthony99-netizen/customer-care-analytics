@@ -1,0 +1,19 @@
+sku,brand,product,category,price,unit_cost
+LW-01,Larchwood,Merino Zip Hoodie,Tops,165,58
+LW-02,Larchwood,Down Parka,Jackets,299,112
+LW-03,Larchwood,Rain Shell,Jackets,189,64
+LW-04,Larchwood,Merino Crew,Tops,95,31
+LW-05,Larchwood,Fleece Vest,Tops,110,36
+LW-06,Larchwood,Trail Pant,Bottoms,120,40
+TP-01,Tidepool,Classic Sandal,Sandals,75,22
+TP-02,Tidepool,Hike Sandal,Sandals,110,34
+TP-03,Tidepool,Water Shoe,Shoes,95,30
+TP-04,Tidepool,Recovery Slide,Sandals,55,15
+TP-05,Tidepool,Kids Sandal,Sandals,45,13
+TP-06,Tidepool,Camp Clog,Shoes,85,26
+SC-01,Scree,Daypack 24L,Packs,119,41
+SC-02,Scree,Summit Pack 32L,Packs,179,63
+SC-03,Scree,Hip Pack,Packs,49,16
+SC-04,Scree,Duffel 60L,Bags,149,52
+SC-05,Scree,Travel Pack 40L,Packs,229,81
+SC-06,Scree,Sling Pack,Packs,69,22
