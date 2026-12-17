@@ -1,21 +1,35 @@
-"""Run the SQL, forecast next week's contacts, size staffing with Erlang C, and build the dashboard.
+"""Check the data, run the SQL, forecast contacts, size staffing with Erlang C, and build the dashboard.
 
-Run:  python generate_data.py && python analyze.py && python build_excel.py
-Out:  docs/index.html (dashboard), data/next_week_staffing.csv (feeds the Excel calculator)
+Two parts:
+  1. The case study, frozen at Nov 30, 2026 (the numbers in the README and on the resume).
+  2. The weekly section (weekly.py), live: last week's scorecard, forecast accuracy, next week's staffing.
+
+Run:  python run.py   (or python analyze.py after update_data.py)
+Out:  docs/index.html (dashboard), docs/weekly_recap.md, data/next_week_staffing.csv (Cyber week, feeds the Excel
+      calculator), data/forecast_log.csv and data/run_log.csv
 """
 import json, re, sqlite3
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from erlang import agents_needed, service_level
+from checks import run_checks, report, COLUMNS
+import weekly
 
 ROOT = Path(__file__).parent
 TARGET, T = 0.80, 30          # 80% of contacts answered in 30 seconds
 ADHERENCE = 0.90              # share of scheduled time agents are actually on the queue
+STUDY_END = "2026-11-30"      # the case study stays on the data it was written from; weekly.py uses everything
+
+checks = run_checks()
+if not report(checks):
+    raise SystemExit("A data check failed: nothing was analyzed or published. See the FAIL lines above.")
+
+tables = {n: pd.read_csv(ROOT / "data" / f"{n}.csv") for n in [*COLUMNS, "units_sold", "warranty_claims"]}
 db = sqlite3.connect(":memory:")
-for f in (ROOT / "data").glob("*.csv"):
-    if f.stem not in ("next_week_staffing",):
-        pd.read_csv(f).to_sql(f.stem, db, index=False)
+for n, df in tables.items():
+    col = "week" if n == "adherence_weekly" else "date"
+    (df[df[col] <= STUDY_END] if col in df else df).to_sql(n, db, index=False)
 sql = (ROOT / "analysis.sql").read_text()
 q = {m[0]: pd.read_sql(m[1], db) for m in re.findall(r"-- name: (\w+)\n(.*?);", sql, re.S)}
 
@@ -67,7 +81,7 @@ profile = (g.groupby(["channel", "weekday", "interval"])[["required", "available
 dc = acd.groupby(["date", "channel"]).offered.sum().unstack()
 
 
-def forecast(origin, horizon, base=None):
+def forecast(origin, horizon, base=None, dc=dc):
     base = dc if base is None else base
     hist = dc[dc.index <= origin]
     recent = hist.iloc[-56:].sum()
@@ -80,7 +94,9 @@ def forecast(origin, horizon, base=None):
 # Event log: one-off events must come out of the history before it is used as next year's base,
 # or the forecast repeats them. Lift is measured: actual / what the model predicted for those days.
 EVENTS = [("Carrier delay", "2025-12-08", "2025-12-19")]
-clean, event_lift = dc.astype(float), {}
+acd_all = tables["acd_intervals"].assign(date=lambda x: pd.to_datetime(x.date))
+dc_all = acd_all.groupby(["date", "channel"]).offered.sum().unstack()
+clean, clean_all, event_lift = dc.astype(float), dc_all.astype(float), {}
 for name, s0, s1 in EVENTS:
     s0, s1 = pd.Timestamp(s0), pd.Timestamp(s1)
     # Same days a year earlier x growth. The data starts Dec 2024, so growth comes from a clean
@@ -89,6 +105,7 @@ for name, s0, s1 in EVENTS:
     pred = dc.loc[s0 - pd.Timedelta(days=364): s1 - pd.Timedelta(days=364)].sum() * g
     lift = dc.loc[s0:s1].sum() / pred
     clean.loc[s0:s1] = dc.loc[s0:s1] / lift
+    clean_all.loc[s0:s1] = dc_all.loc[s0:s1] / lift
     event_lift[name] = round(float(lift.mean()), 3)
 
 
@@ -176,6 +193,12 @@ data = dict(kpi=kpi, staffing=staffing, accuracy=acc, forecast=fc_series, profil
             .assign(need_hours=lambda x: x.need_hours / 2, roster_hours=lambda x: x.roster_hours / 2, forecast=lambda x: x.forecast.round())
             .to_dict("records"),
             **{k: v.to_dict("records") for k, v in q.items()})
+
+# ---------------- Weekly section (live data) ----------------
+live = weekly.run(ROOT, tables, acd_all, dc_all, lambda origin: forecast(origin, 7, clean_all, dc_all)[0],
+                  aht_all=(acd_all.groupby("channel").handle_sec.sum() / acd_all.groupby("channel").answered.sum()).round(),
+                  checks=checks, target=TARGET, t=T, adherence=ADHERENCE)
+data["weekly"] = live
 
 (ROOT / "docs").mkdir(exist_ok=True)
 html = (ROOT / "dashboard_template.html").read_text().replace("/*DATA*/null", json.dumps(data, default=str))

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CustomerCare"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f21066d-fa7f-f075-76af-8f4987bdb06c"
+  }
+}

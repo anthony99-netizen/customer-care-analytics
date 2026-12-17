@@ -1,0 +1,5 @@
+expression BaseUrl = "https://raw.githubusercontent.com/anthony99-netizen/customer-care-analytics/main/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 53091a47-78ae-cccc-e90d-22ae2c882681
+
+	annotation PBI_ResultType = Text
+

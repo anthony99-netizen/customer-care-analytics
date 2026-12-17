@@ -1,0 +1,74 @@
+table Staffing
+	lineageTag: c8c3e23e-bd93-a016-259f-0efe431d3e3d
+
+	measure 'Scheduled Hours' = ```
+			-- Each row is a half hour, so agents / 2 = hours
+			SUM(Staffing[scheduled_agents]) / 2
+			```
+		formatString: #,0
+		lineageTag: d264fb73-533d-ec93-4dd2-ef72e5988f5c
+
+	measure 'Hours on Queue' = SUM(Staffing[available_agents]) / 2
+		formatString: #,0
+		lineageTag: dc8d3892-05cc-beb1-0b7b-9483e819a54d
+
+	measure 'Avg Agents on Queue' = AVERAGE(Staffing[available_agents])
+		formatString: 0.0
+		lineageTag: 9dcf24e7-068c-58dc-e05b-9634fb421a48
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 24441bf2-b888-179e-693c-8a9a9d17a609
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column interval
+		dataType: string
+		lineageTag: d1a333c9-1fd6-d53f-29af-75542516a810
+		summarizeBy: none
+		sourceColumn: interval
+
+		annotation SummarizationSetBy = User
+
+	column channel
+		dataType: string
+		lineageTag: 347e631c-a60f-1908-b8c4-a07cb15ff3ce
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = User
+
+	column scheduled_agents
+		dataType: int64
+		formatString: 0
+		lineageTag: 863085f6-87e8-38a6-e403-3563c49d48ec
+		summarizeBy: none
+		sourceColumn: scheduled_agents
+
+		annotation SummarizationSetBy = User
+
+	column available_agents
+		dataType: int64
+		formatString: 0
+		lineageTag: c5f4714a-1929-4ef2-79f6-beed3c6d138c
+		summarizeBy: none
+		sourceColumn: available_agents
+
+		annotation SummarizationSetBy = User
+
+	partition Staffing = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/staffing.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"interval", type text}, {"channel", type text}, {"scheduled_agents", Int64.Type}, {"available_agents", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

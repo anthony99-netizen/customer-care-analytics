@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CustomerCare"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9b4cb3e0-2b28-3eff-cc80-96c90d7b7a61"
+  }
+}

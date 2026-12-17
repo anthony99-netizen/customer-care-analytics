@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "d313a744f1cd52e28f20",
+  "position": {
+    "x": 640,
+    "y": 160,
+    "z": 5000,
+    "height": 280,
+    "width": 616,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reasons"
+                    }
+                  },
+                  "Property": "reason"
+                }
+              },
+              "queryRef": "Reasons.reason",
+              "nativeQueryRef": "reason"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reasons"
+                    }
+                  },
+                  "Property": "All Contacts"
+                }
+              },
+              "queryRef": "Reasons.All Contacts",
+              "nativeQueryRef": "All Contacts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reasons"
+                    }
+                  },
+                  "Property": "First Contact Resolution"
+                }
+              },
+              "queryRef": "Reasons.First Contact Resolution",
+              "nativeQueryRef": "First Contact Resolution"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reasons"
+                    }
+                  },
+                  "Property": "CSAT"
+                }
+              },
+              "queryRef": "Reasons.CSAT",
+              "nativeQueryRef": "CSAT"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Reasons"
+                  }
+                },
+                "Property": "All Contacts"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Resolution and satisfaction by reason'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

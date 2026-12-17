@@ -1,0 +1,16 @@
+{
+  "name": "Outdoor",
+  "dataColors": [
+    "#E8561F",
+    "#2F7F8F",
+    "#C9A227",
+    "#8A6FB0",
+    "#5B6770",
+    "#9BB7BF",
+    "#F2A65A",
+    "#3D5A80"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#E8561F"
+}

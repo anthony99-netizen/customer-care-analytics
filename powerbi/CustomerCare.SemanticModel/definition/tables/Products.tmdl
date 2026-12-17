@@ -1,0 +1,73 @@
+table Products
+	lineageTag: 166e1220-5771-80eb-7486-07fcb2c7e92b
+
+	column sku
+		dataType: string
+		lineageTag: fdd4a8c4-0a17-f7d2-d130-e1e121941847
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = User
+
+	column brand
+		dataType: string
+		lineageTag: b99f9e57-7020-d9e6-215b-74c97d0fbc86
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = User
+
+	column product
+		dataType: string
+		lineageTag: cc2a948b-04fe-8439-6ba6-95be3113b87f
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: d0a2b223-0fa9-78eb-8d27-bd647cbf2ede
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column price
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 69919777-e5bb-c3f8-9d3d-cdb11ba699f5
+		summarizeBy: none
+		sourceColumn: price
+
+		annotation SummarizationSetBy = User
+
+	column unit_cost
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: a3ebc153-356c-b0a1-7788-019bcd3393ba
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = User
+
+	column group
+		dataType: string
+		lineageTag: 1c0273e7-3891-7b13-d322-91a916dc55e1
+		summarizeBy: none
+		sourceColumn: group
+
+		annotation SummarizationSetBy = User
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/products.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"sku", type text}, {"brand", type text}, {"product", type text}, {"category", type text}, {"price", type number}, {"unit_cost", type number}}, "en-US"),
+				    AddGroup = Table.AddColumn(Typed, "group", each if [sku] = "LW-01" then "Merino Zip Hoodie" else "All other products", type text)
+				in
+				    AddGroup
+
+	annotation PBI_ResultType = Table

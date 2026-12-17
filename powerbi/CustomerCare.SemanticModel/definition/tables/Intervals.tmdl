@@ -1,0 +1,230 @@
+table Intervals
+	lineageTag: 6c3c8e3c-64c3-a333-9746-28d6c6483ea7
+
+	measure 'Contacts Offered' = SUM(Intervals[offered])
+		formatString: #,0
+		lineageTag: c12069de-1dd9-9325-6f86-368e84e264d2
+
+	measure 'Service Level' = ```
+			-- Share of phone/chat contacts answered within 30 seconds. Always total answered-in-30 / total offered,
+			-- never an average of daily percentages (a quiet Sunday would count as much as a busy Monday).
+			DIVIDE(SUM(Intervals[answered_30s]), SUM(Intervals[offered]))
+			```
+		formatString: 0.0%
+		lineageTag: f899cb58-5760-04c1-3902-d1388348bc06
+
+	measure 'Service Level Goal' = 0.8
+		formatString: 0%
+		lineageTag: 8affcb9b-7abf-442f-5b3f-4f5674b30677
+
+	measure 'Abandon Rate' = DIVIDE(SUM(Intervals[abandoned]), SUM(Intervals[offered]))
+		formatString: 0.0%
+		lineageTag: d9202b98-3bb7-2b82-6ec7-6ffa96973886
+
+	measure 'ASA (sec)' = ```
+			-- Average speed of answer
+			DIVIDE(SUM(Intervals[wait_sec]), SUM(Intervals[answered]))
+			```
+		formatString: 0
+		lineageTag: 5895884a-ee4d-c334-b229-79727d67b626
+
+	measure 'AHT (sec)' = ```
+			-- Average handle time
+			DIVIDE(SUM(Intervals[handle_sec]), SUM(Intervals[answered]))
+			```
+		formatString: 0
+		lineageTag: 42f7f521-29e4-17ac-2bbc-c1adda524d97
+
+	measure 'Last Data Date' = CALCULATE(MAX(Intervals[date]), REMOVEFILTERS())
+		formatString: yyyy-mm-dd
+		lineageTag: e8410b9e-902f-146b-fd9c-a6cbffface17
+
+	measure 'Data Through' = FORMAT([Last Data Date], "mmm d, yyyy")
+		lineageTag: e3e6f05f-fee5-5a0b-52ef-1c0037dcad21
+
+	measure 'Contacts Last Year' = ```
+			-- Same dates 364 days earlier (52 weeks), so Mondays line up with Mondays.
+			CALCULATE([Contacts Offered], DATEADD('Calendar'[Date], -364, DAY))
+			```
+		formatString: #,0
+		lineageTag: 05919ce8-5f80-73fb-9ee9-4dac6b3aad31
+
+	measure 'Contacts YoY' = ```
+			VAR LastYear = [Contacts Last Year]
+			RETURN IF(NOT ISBLANK(LastYear), DIVIDE([Contacts Offered], LastYear) - 1)
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 09a63e99-6c4c-4acc-13e9-7f0cefaa7321
+
+	measure 'Service Level Last Year' = CALCULATE([Service Level], DATEADD('Calendar'[Date], -364, DAY))
+		formatString: 0.0%
+		lineageTag: c8f97aa2-4174-fadd-7305-7456c896c625
+
+	measure 'Service Level Rolling 4 Weeks' = ```
+			-- The 28 days ending on the last date in view: the trend without day-to-day noise.
+			-- Blank past the end of the data, so the line stops where the data stops.
+			VAR LastData = [Last Data Date]
+			RETURN
+			    IF(MIN('Calendar'[Date]) <= LastData,
+			        CALCULATE([Service Level], DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -28, DAY)))
+			```
+		formatString: 0.0%
+		lineageTag: 63eb2cbb-c544-10e6-858e-66465d58605d
+
+	measure 'Contacts Rolling 4 Weeks' = ```
+			VAR LastData = [Last Data Date]
+			RETURN
+			    IF(MIN('Calendar'[Date]) <= LastData,
+			        CALCULATE([Contacts Offered], DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -28, DAY)))
+			```
+		formatString: #,0
+		lineageTag: 91fa5e7a-8c4d-1249-8d55-d86012ed4431
+
+	measure 'Contacts Month to Date' = ```
+			VAR LastDay = [Last Data Date]
+			RETURN
+			    CALCULATE([Contacts Offered], REMOVEFILTERS('Calendar'), DATESBETWEEN('Calendar'[Date], DATE(YEAR(LastDay), MONTH(LastDay), 1), LastDay))
+			```
+		formatString: #,0
+		lineageTag: bdce024e-f5cd-8238-e636-7883a8f3008b
+
+	measure 'Last Week Contacts' = ```
+			VAR LastDay = [Last Data Date]
+			VAR WeekEnd = LastDay - MOD(WEEKDAY(LastDay, 2), 7) - 0
+			RETURN
+			    CALCULATE([Contacts Offered], REMOVEFILTERS('Calendar'), DATESBETWEEN('Calendar'[Date], WeekEnd - 6, WeekEnd))
+			```
+		formatString: #,0
+		lineageTag: 8f9b9e39-bfff-f883-ae74-125fc57eb362
+
+	measure 'Last Week Service Level' = ```
+			VAR LastDay = [Last Data Date]
+			VAR WeekEnd = LastDay - MOD(WEEKDAY(LastDay, 2), 7) - 0
+			RETURN
+			    CALCULATE([Service Level], REMOVEFILTERS('Calendar'), DATESBETWEEN('Calendar'[Date], WeekEnd - 6, WeekEnd))
+			```
+		formatString: 0.0%
+		lineageTag: b8bdc334-5389-f689-6972-62fa1a5f6fd7
+
+	measure 'Prior Week Service Level' = ```
+			VAR LastDay = [Last Data Date]
+			VAR WeekEnd = LastDay - MOD(WEEKDAY(LastDay, 2), 7) - 7
+			RETURN
+			    CALCULATE([Service Level], REMOVEFILTERS('Calendar'), DATESBETWEEN('Calendar'[Date], WeekEnd - 6, WeekEnd))
+			```
+		formatString: 0.0%
+		lineageTag: fd1bb347-e66c-d8fd-387c-c5660f83454e
+
+	measure 'Service Level Change vs Prior Week' = [Last Week Service Level] - [Prior Week Service Level]
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: d56fb734-8a0c-a9d2-cf39-328fa8de5e49
+
+	measure 'Last Week Abandon Rate' = ```
+			VAR LastDay = [Last Data Date]
+			VAR WeekEnd = LastDay - MOD(WEEKDAY(LastDay, 2), 7) - 0
+			RETURN
+			    CALCULATE([Abandon Rate], REMOVEFILTERS('Calendar'), DATESBETWEEN('Calendar'[Date], WeekEnd - 6, WeekEnd))
+			```
+		formatString: 0.0%
+		lineageTag: e8344699-5894-56d7-e7f4-8af31048653b
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8fe075bb-778c-6fc0-e238-c4f2ff3621ea
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column interval
+		dataType: string
+		lineageTag: 28436d09-86d3-0269-c24c-a53bdda5ac3c
+		summarizeBy: none
+		sourceColumn: interval
+
+		annotation SummarizationSetBy = User
+
+	column brand
+		dataType: string
+		lineageTag: 9fe87d31-e09f-eb0c-41db-d0e8b1532b14
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = User
+
+	column channel
+		dataType: string
+		lineageTag: 3f6581b9-be1e-e48e-5fc2-5c69048430d1
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = User
+
+	column offered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6f8ce953-8753-455e-bbd4-d782d9356ef7
+		summarizeBy: sum
+		sourceColumn: offered
+
+		annotation SummarizationSetBy = User
+
+	column answered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 72d64604-99f7-74fa-d486-5fe421219475
+		summarizeBy: sum
+		sourceColumn: answered
+
+		annotation SummarizationSetBy = User
+
+	column abandoned
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5aaf5386-23fc-6d1b-4b0c-7b0699bcb03e
+		summarizeBy: sum
+		sourceColumn: abandoned
+
+		annotation SummarizationSetBy = User
+
+	column answered_30s
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1de006b9-857c-7727-8717-106bb58c1eac
+		summarizeBy: sum
+		sourceColumn: answered_30s
+
+		annotation SummarizationSetBy = User
+
+	column handle_sec
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0b40c352-cffc-9744-37a3-200eea41f50e
+		summarizeBy: sum
+		sourceColumn: handle_sec
+
+		annotation SummarizationSetBy = User
+
+	column wait_sec
+		dataType: int64
+		formatString: #,0
+		lineageTag: 00095d07-558a-1e54-c129-d5a36d93f7cc
+		summarizeBy: sum
+		sourceColumn: wait_sec
+
+		annotation SummarizationSetBy = User
+
+	partition Intervals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/acd_intervals.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"interval", type text}, {"brand", type text}, {"channel", type text}, {"offered", Int64.Type}, {"answered", Int64.Type}, {"abandoned", Int64.Type}, {"answered_30s", Int64.Type}, {"handle_sec", Int64.Type}, {"wait_sec", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

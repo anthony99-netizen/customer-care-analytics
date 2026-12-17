@@ -1,0 +1,43 @@
+table UnitsSold
+	lineageTag: df968a4b-f305-1b33-7636-5af6009218e3
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 2519a74a-ee78-ca0c-c9ed-ff4e29bfcd55
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sku
+		dataType: string
+		lineageTag: 3add81f2-8184-9320-0ba4-acf5f8cae783
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = User
+
+	column units
+		dataType: int64
+		formatString: #,0
+		lineageTag: cdc41a26-7aa2-5d85-0e72-1d2904dc7fc3
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = User
+
+	partition UnitsSold = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/units_sold.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"month", type text}, {"sku", type text}, {"units", Int64.Type}}, "en-US"),
+				    ToDate = Table.TransformColumns(Typed, {{"month", each Date.FromText(_ & "-01"), type date}})
+				in
+				    ToDate
+
+	annotation PBI_ResultType = Table
