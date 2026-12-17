@@ -13,7 +13,10 @@ table Intervals
 		formatString: 0.0%
 		lineageTag: f899cb58-5760-04c1-3902-d1388348bc06
 
-	measure 'Service Level Goal' = 0.8
+	measure 'Service Level Goal' = ```
+			-- Only where there is data, so the goal line doesn't stretch the chart past it
+			IF(NOT ISBLANK([Service Level]), 0.8)
+			```
 		formatString: 0%
 		lineageTag: 8affcb9b-7abf-442f-5b3f-4f5674b30677
 
@@ -115,8 +118,11 @@ table Intervals
 		formatString: 0.0%
 		lineageTag: fd1bb347-e66c-d8fd-387c-c5660f83454e
 
-	measure 'Service Level Change vs Prior Week' = [Last Week Service Level] - [Prior Week Service Level]
-		formatString: +0.0%;-0.0%;0.0%
+	measure 'Service Level Change vs Prior Week' = ```
+			-- In percentage points
+			([Last Week Service Level] - [Prior Week Service Level]) * 100
+			```
+		formatString: +0.0 "pts";-0.0 "pts";0 "pts"
 		lineageTag: d56fb734-8a0c-a9d2-cf39-328fa8de5e49
 
 	measure 'Last Week Abandon Rate' = ```
