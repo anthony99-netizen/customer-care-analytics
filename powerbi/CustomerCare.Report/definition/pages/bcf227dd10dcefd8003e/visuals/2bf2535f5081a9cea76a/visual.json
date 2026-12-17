@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "2bf2535f5081a9cea76a",
+  "position": {
+    "x": 1008,
+    "y": 100,
+    "z": 7000,
+    "height": 110,
+    "width": 234,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Adherence"
+                    }
+                  },
+                  "Property": "Agents Under Adherence Goal"
+                }
+              },
+              "queryRef": "Adherence.Agents Under Adherence Goal",
+              "nativeQueryRef": "Agents Under Adherence Goal"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Agents under 90% adherence, 4 weeks'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

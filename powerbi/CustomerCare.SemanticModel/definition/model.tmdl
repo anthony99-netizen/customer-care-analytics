@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["BaseUrl", "Intervals", "Staffing", "Reasons", "Email", "Agents", "Adherence", "Forecast", "NextWeek", "Products", "UnitsSold", "Claims", "Brands"]
+
+ref table Intervals
+ref table Staffing
+ref table Reasons
+ref table Email
+ref table Agents
+ref table Adherence
+ref table Forecast
+ref table NextWeek
+ref table Products
+ref table UnitsSold
+ref table Claims
+ref table Brands
+ref table Channels
+ref table Calendar
+

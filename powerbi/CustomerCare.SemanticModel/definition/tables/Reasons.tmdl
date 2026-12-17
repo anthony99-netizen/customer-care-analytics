@@ -1,0 +1,116 @@
+table Reasons
+	lineageTag: f6e9761d-1ad3-507f-50ef-24caa7e9a711
+
+	measure 'All Contacts' = ```
+			-- Phone, chat and email
+			SUM(Reasons[contacts])
+			```
+		formatString: #,0
+		lineageTag: d77042a6-49b8-74c2-5a6c-b96cc5b6cde1
+
+	measure 'First Contact Resolution' = DIVIDE(SUM(Reasons[resolved_first_contact]), SUM(Reasons[contacts]))
+		formatString: 0.0%
+		lineageTag: bb0160d3-22a2-e496-85b1-79f02fd5a42d
+
+	measure 'CSAT' = ```
+			-- Satisfied survey answers / all survey answers
+			DIVIDE(SUM(Reasons[satisfied]), SUM(Reasons[surveys]))
+			```
+		formatString: 0.0%
+		lineageTag: 4f2c4810-dbd7-2f67-2488-6bed275caae7
+
+	measure 'Share of Contacts' = DIVIDE([All Contacts], CALCULATE([All Contacts], REMOVEFILTERS(Reasons[reason])))
+		formatString: 0.0%
+		lineageTag: add3bf88-35fd-695b-5300-17513fcfd1a6
+
+	measure 'Last Week CSAT' = ```
+			VAR LastDay = [Last Data Date]
+			VAR WeekEnd = LastDay - MOD(WEEKDAY(LastDay, 2), 7) - 0
+			RETURN
+			    CALCULATE([CSAT], REMOVEFILTERS('Calendar'), DATESBETWEEN('Calendar'[Date], WeekEnd - 6, WeekEnd))
+			```
+		formatString: 0.0%
+		lineageTag: e88e2ec4-41ea-a1e9-a08b-a913ee8eb150
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 185560f0-8c50-5385-80a6-78816b0c16ab
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column brand
+		dataType: string
+		lineageTag: 8a7d0ac1-5b50-ccf5-fa18-088eb6f5658c
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = User
+
+	column channel
+		dataType: string
+		lineageTag: f03e0956-0f41-d222-273f-339e254b86eb
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = User
+
+	column reason
+		dataType: string
+		lineageTag: 9ba1d97c-0c6c-8309-67a5-4586e9a799d3
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = User
+
+	column contacts
+		dataType: int64
+		formatString: #,0
+		lineageTag: cf15545f-cb63-74a1-7b4f-ba19e2f17ee5
+		summarizeBy: sum
+		sourceColumn: contacts
+
+		annotation SummarizationSetBy = User
+
+	column resolved_first_contact
+		dataType: int64
+		formatString: #,0
+		lineageTag: 615d13f2-ee7b-5e04-0090-434d5ca06b37
+		summarizeBy: sum
+		sourceColumn: resolved_first_contact
+
+		annotation SummarizationSetBy = User
+
+	column surveys
+		dataType: int64
+		formatString: #,0
+		lineageTag: b48157e5-03df-c932-b59f-d898850fad55
+		summarizeBy: sum
+		sourceColumn: surveys
+
+		annotation SummarizationSetBy = User
+
+	column satisfied
+		dataType: int64
+		formatString: #,0
+		lineageTag: cd1c2068-7765-341c-cef2-422b4bdbe778
+		summarizeBy: sum
+		sourceColumn: satisfied
+
+		annotation SummarizationSetBy = User
+
+	partition Reasons = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/contact_reasons.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"brand", type text}, {"channel", type text}, {"reason", type text}, {"contacts", Int64.Type}, {"resolved_first_contact", Int64.Type}, {"surveys", Int64.Type}, {"satisfied", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

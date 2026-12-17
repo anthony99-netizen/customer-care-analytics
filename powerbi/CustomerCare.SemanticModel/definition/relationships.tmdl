@@ -1,0 +1,80 @@
+relationship 44a1152e-4c52-e9ab-2f72-7e2d5663244d
+	fromColumn: Intervals.date
+	toColumn: Calendar.Date
+
+relationship 7b0d962d-aebe-6578-50ae-0f1944c1e770
+	fromColumn: Intervals.brand
+	toColumn: Brands.Brand
+
+relationship 5afe95c3-cd49-4ee5-ef1d-c6a1cddca3c4
+	fromColumn: Intervals.channel
+	toColumn: Channels.Channel
+
+relationship ed2abc7c-c6e4-c48c-4fac-b305e33935f4
+	fromColumn: Staffing.date
+	toColumn: Calendar.Date
+
+relationship 06c32daf-ad9f-5172-1246-3f66b31b1f9b
+	fromColumn: Staffing.channel
+	toColumn: Channels.Channel
+
+relationship 7e4e7cfa-cb39-16f9-92c5-d1731967cc10
+	fromColumn: Reasons.date
+	toColumn: Calendar.Date
+
+relationship 916d957f-26fd-a577-759a-155214289392
+	fromColumn: Reasons.brand
+	toColumn: Brands.Brand
+
+relationship 40558d42-1a53-9270-593b-6a3bcb1d5543
+	fromColumn: Reasons.channel
+	toColumn: Channels.Channel
+
+relationship 487caf9b-a9b5-173f-de74-94b0787ed9cc
+	fromColumn: Email.date
+	toColumn: Calendar.Date
+
+relationship a4b59af6-1b55-f560-4856-9e3c967b294a
+	fromColumn: Adherence.week
+	toColumn: Calendar.Date
+
+relationship a56a8449-01d6-7686-1514-b81723738bec
+	fromColumn: Adherence.agent_id
+	toColumn: Agents.agent_id
+
+relationship 0b13b88b-d883-b4ce-2410-b6ea5d764001
+	fromColumn: Forecast.date
+	toColumn: Calendar.Date
+
+relationship 6c2bdb2e-ef99-6bbf-ecfd-1b8fc209dfd2
+	fromColumn: Forecast.channel
+	toColumn: Channels.Channel
+
+relationship b28c9697-7090-8026-c129-d3265cd3dcc7
+	fromColumn: NextWeek.date
+	toColumn: Calendar.Date
+
+relationship 170dd4f6-935d-4a60-bf11-4ab0b1e42cfe
+	fromColumn: NextWeek.channel
+	toColumn: Channels.Channel
+
+relationship 55d3a86f-9f15-dc7a-150f-2cf228bfc400
+	fromColumn: Products.brand
+	toColumn: Brands.Brand
+
+relationship 0bac4104-153e-6ca7-9e1b-6e87df877c5c
+	fromColumn: UnitsSold.sku
+	toColumn: Products.sku
+
+relationship 79c391e7-30ac-fb90-a25b-724c2da00462
+	fromColumn: UnitsSold.month
+	toColumn: Calendar.Date
+
+relationship 5af96a47-0181-82e2-ddc0-6a74045727e3
+	fromColumn: Claims.sku
+	toColumn: Products.sku
+
+relationship 5bd98c71-81c5-6bef-5363-600f20ac6929
+	fromColumn: Claims.sold_month
+	toColumn: Calendar.Date
+

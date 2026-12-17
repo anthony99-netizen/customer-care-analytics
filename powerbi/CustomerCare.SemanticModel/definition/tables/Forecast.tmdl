@@ -1,0 +1,134 @@
+table Forecast
+	lineageTag: 84922d53-4e7f-61c6-157b-e9d85a7d973c
+
+	measure 'Forecast Contacts' = SUM(Forecast[forecast])
+		formatString: #,0
+		lineageTag: 80a79340-30e8-858c-c15e-4e05e6ac33d7
+
+	measure 'Actual Contacts' = SUM(Forecast[actual])
+		formatString: #,0
+		lineageTag: fbc0c8ed-b92a-4a1c-33fe-7cdc6f82d6f2
+
+	measure 'Forecast Error (WAPE)' = ```
+			-- Weighted absolute percent error on days that have happened: total size of the misses / total contacts.
+			VAR Scored = FILTER(Forecast, NOT ISBLANK(Forecast[actual]))
+			RETURN DIVIDE(SUMX(Scored, ABS(Forecast[forecast] - Forecast[actual])), SUMX(Scored, Forecast[actual]))
+			```
+		formatString: 0.0%
+		lineageTag: ea840d98-154c-0c45-93cb-62b9d6778470
+
+	measure 'Forecast Bias' = ```
+			-- Above 0 = the forecast runs high (too many agents scheduled), below 0 = runs low (long waits).
+			VAR Scored = FILTER(Forecast, NOT ISBLANK(Forecast[actual]))
+			RETURN DIVIDE(SUMX(Scored, Forecast[forecast] - Forecast[actual]), SUMX(Scored, Forecast[actual]))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: c544b29c-cedd-574c-967b-cbda0eff9d8c
+
+	measure 'WAPE Last 8 Weeks' = ```
+			-- The 8 most recent weekly forecasts whose week is over
+			VAR LastDay = [Last Data Date]
+			VAR Done = FILTER(ALL(Forecast[made_on]), Forecast[made_on] + 7 <= LastDay)
+			VAR Last8 = TOPN(8, Done, Forecast[made_on], DESC)
+			RETURN CALCULATE([Forecast Error (WAPE)], REMOVEFILTERS('Calendar'), Last8)
+			```
+		formatString: 0.0%
+		lineageTag: c8097a1d-49e8-ca85-91ac-f242e2fe9ec8
+
+	measure 'Bias Last 8 Weeks' = ```
+			VAR LastDay = [Last Data Date]
+			VAR Done = FILTER(ALL(Forecast[made_on]), Forecast[made_on] + 7 <= LastDay)
+			VAR Last8 = TOPN(8, Done, Forecast[made_on], DESC)
+			RETURN CALCULATE([Forecast Bias], REMOVEFILTERS('Calendar'), Last8)
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: b2373c1a-6c2a-33cc-1941-c42cd0361fad
+
+	measure 'Next Week Forecast' = ```
+			VAR Latest = CALCULATE(MAX(Forecast[made_on]), REMOVEFILTERS())
+			RETURN CALCULATE([Forecast Contacts], REMOVEFILTERS('Calendar'), Forecast[made_on] = Latest)
+			```
+		formatString: #,0
+		lineageTag: a63d8013-98eb-0101-d8cb-3d1f3a3cc1fa
+
+	column made_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 79ae2751-ac89-c433-b14f-73fc65001075
+		summarizeBy: none
+		sourceColumn: made_on
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d6704f13-f9ca-a111-0fa4-c7b5e60d8b84
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column channel
+		dataType: string
+		lineageTag: 4094fefd-2c0a-7085-e094-787c14a9b3fa
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = User
+
+	column forecast
+		dataType: int64
+		formatString: #,0
+		lineageTag: 804de9fa-00c6-1de8-ee5c-5a8dfd3d8f89
+		summarizeBy: sum
+		sourceColumn: forecast
+
+		annotation SummarizationSetBy = User
+
+	column actual
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4adb841a-534c-783a-bf7a-ab8d4e7f95b1
+		summarizeBy: sum
+		sourceColumn: actual
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: ef6affda-5f50-035f-21ea-508253e41919
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column week
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 43f09ccf-5a09-5263-cef6-574984ad3162
+		summarizeBy: none
+		sourceColumn: week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/forecast_log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    NoBlanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"actual"}),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {{"made_on", type date}, {"date", type date}, {"channel", type text}, {"forecast", Int64.Type}, {"actual", Int64.Type}, {"source", type text}}, "en-US"),
+				    // The forecast made on a Sunday covers the week that starts the next day
+				    AddWeek = Table.AddColumn(Typed, "week", each Date.AddDays([made_on], 1), type date)
+				in
+				    AddWeek
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,112 @@
+table Claims
+	lineageTag: 43c5d8a1-151e-3e4a-000d-802879949411
+
+	measure 'Units Sold' = SUM(UnitsSold[units])
+		formatString: #,0
+		lineageTag: 81a26a80-0c71-c599-3933-8b76d4333f71
+
+	measure 'Warranty Claims' = COUNTROWS(Claims)
+		formatString: #,0
+		lineageTag: 852c8db1-b65b-bbcb-6df9-47555892753e
+
+	measure 'Claim Cost' = SUM(Claims[cost])
+		formatString: \$#,0
+		lineageTag: 2d034554-2121-4348-dc34-6222310b9c34
+
+	measure 'Claims per 100 Units' = ```
+			-- Claims grouped by the month the unit was SOLD (Claims and UnitsSold both join the Calendar on that month).
+			-- Only months with 6+ months on the market count, or recent months look falsely good.
+			VAR LastOpened = CALCULATE(MAX(Claims[opened]), REMOVEFILTERS())
+			VAR Cutoff = EOMONTH(LastOpened, -6)
+			RETURN CALCULATE(DIVIDE([Warranty Claims], [Units Sold]) * 100, KEEPFILTERS('Calendar'[Date] <= Cutoff))
+			```
+		formatString: 0.00
+		lineageTag: 12525d1e-55e6-2730-4376-ea734640d2a1
+
+	column claim_id
+		dataType: string
+		lineageTag: 9771a362-fa71-4d2f-5645-c1e3707a5f1f
+		summarizeBy: none
+		sourceColumn: claim_id
+
+		annotation SummarizationSetBy = User
+
+	column sku
+		dataType: string
+		lineageTag: 9afad759-83b1-777c-625b-71c4369cf3c9
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = User
+
+	column sold_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 9a271057-b710-cd9b-cff4-42e8f32cf735
+		summarizeBy: none
+		sourceColumn: sold_month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column opened
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5de654d3-fa8f-2d15-c26d-917595e26c4b
+		summarizeBy: none
+		sourceColumn: opened
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column defect
+		dataType: string
+		lineageTag: 033ebfe4-0e49-c9e6-23e8-88455eebaa6e
+		summarizeBy: none
+		sourceColumn: defect
+
+		annotation SummarizationSetBy = User
+
+	column resolution
+		dataType: string
+		lineageTag: d52d5868-a675-93b7-8db0-60f4c8c5d647
+		summarizeBy: none
+		sourceColumn: resolution
+
+		annotation SummarizationSetBy = User
+
+	column cost
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 6866a668-9c48-5557-97fb-b094bdd9f5b8
+		summarizeBy: none
+		sourceColumn: cost
+
+		annotation SummarizationSetBy = User
+
+	column closed
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 143125aa-2aa1-70a9-6dd7-370036adc8fb
+		summarizeBy: none
+		sourceColumn: closed
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Claims = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/warranty_claims.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    NoBlanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"closed"}),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {{"claim_id", type text}, {"sku", type text}, {"sold_month", type text}, {"opened", type date}, {"defect", type text}, {"resolution", type text}, {"cost", type number}, {"closed", type date}}, "en-US"),
+				    ToDate = Table.TransformColumns(Typed, {{"sold_month", each Date.FromText(_ & "-01"), type date}})
+				in
+				    ToDate
+
+	annotation PBI_ResultType = Table

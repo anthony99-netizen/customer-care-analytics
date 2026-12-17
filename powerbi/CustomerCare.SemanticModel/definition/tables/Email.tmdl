@@ -1,0 +1,86 @@
+table Email
+	lineageTag: 6b4e8498-7e2c-a217-40a7-e1befc87c80b
+
+	measure 'Emails Received' = SUM(Email[received])
+		formatString: #,0
+		lineageTag: cb5590bf-27a6-5b4c-f5e7-36e199d80710
+
+	measure 'Emails Answered in 24h' = DIVIDE(SUM(Email[responded_24h]), SUM(Email[received]))
+		formatString: 0.0%
+		lineageTag: ec8335d5-73ec-1d1e-9067-708cd5cba07b
+
+	measure 'Email Backlog' = ```
+			-- A backlog is a snapshot: take the last day in view, don't add days up.
+			VAR LastDay = MAX(Email[date])
+			RETURN CALCULATE(SUM(Email[backlog_end]), Email[date] = LastDay)
+			```
+		formatString: #,0
+		lineageTag: 98e669ad-ed58-aeb2-2a67-ee78456da597
+
+	measure 'Last Week Emails in 24h' = ```
+			VAR LastDay = [Last Data Date]
+			VAR WeekEnd = LastDay - MOD(WEEKDAY(LastDay, 2), 7) - 0
+			RETURN
+			    CALCULATE([Emails Answered in 24h], REMOVEFILTERS('Calendar'), DATESBETWEEN('Calendar'[Date], WeekEnd - 6, WeekEnd))
+			```
+		formatString: 0.0%
+		lineageTag: 07bdd48c-d817-8348-0448-021478f87ea1
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d95f459c-a37b-5584-11ca-e1ecdb1baa89
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column received
+		dataType: int64
+		formatString: #,0
+		lineageTag: 38cfa7bc-a1f3-c8e5-6e77-4379d786856b
+		summarizeBy: sum
+		sourceColumn: received
+
+		annotation SummarizationSetBy = User
+
+	column responded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8c10c8ab-1387-c8e6-4e15-5f6ca831bcf2
+		summarizeBy: sum
+		sourceColumn: responded
+
+		annotation SummarizationSetBy = User
+
+	column responded_24h
+		dataType: int64
+		formatString: #,0
+		lineageTag: b5944e28-54cb-4670-79b5-6e47cab8c75a
+		summarizeBy: sum
+		sourceColumn: responded_24h
+
+		annotation SummarizationSetBy = User
+
+	column backlog_end
+		dataType: int64
+		formatString: #,0
+		lineageTag: 73c3d1f7-2e36-6c8f-97bc-4e7f7211c612
+		summarizeBy: sum
+		sourceColumn: backlog_end
+
+		annotation SummarizationSetBy = User
+
+	partition Email = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/email_daily.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"received", Int64.Type}, {"responded", Int64.Type}, {"responded_24h", Int64.Type}, {"backlog_end", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

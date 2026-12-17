@@ -1,0 +1,24 @@
+table Brands
+	lineageTag: 2016a7b2-c7be-bde2-e620-e0f09e92f07d
+
+	column Brand
+		dataType: string
+		lineageTag: 1606fcef-49e8-da3c-5cc0-f084a6bc0a7c
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = User
+
+	partition Brands = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/products.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"brand", type text}}, "en-US"),
+				    // One row per brand, from the product list
+				    Brands = Table.Distinct(Table.RenameColumns(Table.SelectColumns(Typed, {"brand"}), {{"brand", "Brand"}}))
+				in
+				    Brands
+
+	annotation PBI_ResultType = Table

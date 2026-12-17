@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "e735a2ff8df0b58e496c",
+  "position": {
+    "x": 24,
+    "y": 222,
+    "z": 8000,
+    "height": 236,
+    "width": 780,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NextWeek"
+                    }
+                  },
+                  "Property": "interval"
+                }
+              },
+              "queryRef": "NextWeek.interval",
+              "nativeQueryRef": "interval"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NextWeek"
+                    }
+                  },
+                  "Property": "Avg Agents Needed"
+                }
+              },
+              "queryRef": "NextWeek.Avg Agents Needed",
+              "nativeQueryRef": "Avg Agents Needed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NextWeek"
+                    }
+                  },
+                  "Property": "Avg Agents Rostered"
+                }
+              },
+              "queryRef": "NextWeek.Avg Agents Rostered",
+              "nativeQueryRef": "Avg Agents Rostered"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "NextWeek"
+                  }
+                },
+                "Property": "interval"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Agents needed vs rostered by half hour (pick a day in the table)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

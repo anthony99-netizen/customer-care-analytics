@@ -1,0 +1,104 @@
+table NextWeek
+	lineageTag: d5ca2124-76b4-49c5-3092-db63364abda2
+
+	measure 'Hours Needed' = ```
+			-- Erlang C agents for 80% in 30 s, padded for 90% adherence; half hours / 2 = hours
+			SUM(NextWeek[schedule_needed]) / 2
+			```
+		formatString: #,0
+		lineageTag: 15e28808-d635-7ce0-7c67-11fe97af25ce
+
+	measure 'Hours Rostered' = SUM(NextWeek[roster]) / 2
+		formatString: #,0
+		lineageTag: d3284982-d13f-7b86-3563-623b950386c2
+
+	measure 'Hours Short' = [Hours Needed] - [Hours Rostered]
+		formatString: +#,0;-#,0;0
+		lineageTag: c885bd8c-c8fb-c559-4028-d49fa2fc8147
+
+	measure 'Avg Agents Needed' = AVERAGE(NextWeek[schedule_needed])
+		formatString: 0.0
+		lineageTag: 61535934-d590-5b53-67d7-0a6c35768b6b
+
+	measure 'Avg Agents Rostered' = AVERAGE(NextWeek[roster])
+		formatString: 0.0
+		lineageTag: a3542d22-f53a-e8b1-6695-457600061f76
+
+	measure 'Contacts Forecast' = SUM(NextWeek[forecast])
+		formatString: #,0
+		lineageTag: ddf51ddc-7e5d-d406-a1a4-25eb213675f7
+
+	column date
+		dataType: dateTime
+		formatString: ddd mmm d
+		lineageTag: bdb2896a-b13a-d6a9-33fc-34e6c68f1336
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column interval
+		dataType: string
+		lineageTag: ace0471d-a8c9-5753-0edf-14e1cca51d8e
+		summarizeBy: none
+		sourceColumn: interval
+
+		annotation SummarizationSetBy = User
+
+	column channel
+		dataType: string
+		lineageTag: 3aeed283-0bff-e733-72c0-b381070f99e9
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = User
+
+	column forecast
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d52b851a-3d08-a59f-a14c-4ca874c7d206
+		summarizeBy: none
+		sourceColumn: forecast
+
+		annotation SummarizationSetBy = User
+
+	column agents_needed
+		dataType: int64
+		formatString: 0
+		lineageTag: 4acf1e02-03ee-facf-2d9c-3564f8479931
+		summarizeBy: none
+		sourceColumn: agents_needed
+
+		annotation SummarizationSetBy = User
+
+	column schedule_needed
+		dataType: int64
+		formatString: 0
+		lineageTag: 7259a413-018f-2bce-cd64-76f3e54c43f8
+		summarizeBy: none
+		sourceColumn: schedule_needed
+
+		annotation SummarizationSetBy = User
+
+	column roster
+		dataType: int64
+		formatString: 0
+		lineageTag: 92e03a52-0e2c-6657-1eb2-7a22287037c6
+		summarizeBy: none
+		sourceColumn: roster
+
+		annotation SummarizationSetBy = User
+
+	partition NextWeek = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/next_week_plan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"interval", type text}, {"channel", type text}, {"forecast", type number}, {"agents_needed", Int64.Type}, {"schedule_needed", Int64.Type}, {"roster", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

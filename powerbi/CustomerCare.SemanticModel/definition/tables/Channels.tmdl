@@ -1,0 +1,19 @@
+table Channels
+	lineageTag: 306007ca-7466-8626-c376-d7d1e6e422af
+
+	column Channel
+		dataType: string
+		lineageTag: e0270ced-e2c9-0402-2b79-2bac8576c7f0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Channel]
+
+		annotation SummarizationSetBy = User
+
+	partition Channels = calculated
+		mode: import
+		source = ```
+				DATATABLE("Channel", STRING, {{"phone"}, {"chat"}, {"email"}})
+				```
+
+	annotation PBI_ResultType = Table

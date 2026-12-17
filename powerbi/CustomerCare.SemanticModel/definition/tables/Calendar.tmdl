@@ -1,0 +1,90 @@
+table Calendar
+	lineageTag: d68df78a-11a8-8369-6b51-daec68ef31dd
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 668c73f8-f4ba-0d24-9fe1-fe02ffa2fe28
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 126a34fe-b237-5331-b047-1d4acd7786e0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 4de7430e-9a2c-ec6e-9c4b-dbc22e8096d3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e88e7cf9-f9e1-1975-0a5b-858018e09cda
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week Start]
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Weekday
+		dataType: string
+		lineageTag: 07140f04-72a0-b7c0-9cad-d2465b2b090f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: 'Weekday Number'
+
+		annotation SummarizationSetBy = User
+
+	column 'Weekday Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: dec0dcc0-4087-a47a-bbdf-ea1760f44157
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday Number]
+
+		annotation SummarizationSetBy = User
+
+	partition Calendar = calculated
+		mode: import
+		source = ```
+				-- One row per day, whole years, no gaps: what DATEADD and DATESINPERIOD need.
+				-- Built from the data, so it grows by itself as new weeks arrive (through next week's forecast).
+				VAR FirstDay = MIN(UnitsSold[month])
+				VAR LastDay = MAX(MAX(Intervals[date]), MAX(NextWeek[date]))
+				RETURN
+				    ADDCOLUMNS(
+				        CALENDAR(DATE(YEAR(FirstDay), 1, 1), DATE(YEAR(LastDay), 12, 31)),
+				        "Year", YEAR([Date]),
+				        "Month", DATE(YEAR([Date]), MONTH([Date]), 1),
+				        "Week Start", [Date] - WEEKDAY([Date], 3),
+				        "Weekday", FORMAT([Date], "ddd"),
+				        "Weekday Number", WEEKDAY([Date], 2)
+				    )
+				```
+
+	annotation PBI_ResultType = Table

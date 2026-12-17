@@ -1,0 +1,72 @@
+table Adherence
+	lineageTag: 82b74e82-754c-bedb-ce69-99ab8a99a7bf
+
+	measure 'Schedule Adherence' = ```
+			-- Minutes on the queue when the schedule said so / minutes scheduled
+			DIVIDE(SUM(Adherence[adherent_min]), SUM(Adherence[scheduled_min]))
+			```
+		formatString: 0.0%
+		lineageTag: 192f2074-837f-beb2-3a8d-d1bb0ca01916
+
+	measure 'Adherence Last 4 Weeks' = ```
+			VAR LastDay = [Last Data Date]
+			RETURN CALCULATE([Schedule Adherence], REMOVEFILTERS('Calendar'), Adherence[week] > LastDay - 28)
+			```
+		formatString: 0.0%
+		lineageTag: 8cfbdb59-2095-46e2-131a-13650987820d
+
+	measure 'Agents Under Adherence Goal' = ```
+			-- Agents below the 90% goal over the last 4 weeks
+			COUNTROWS(FILTER(VALUES(Agents[agent_id]), [Adherence Last 4 Weeks] < 0.9))
+			```
+		formatString: 0
+		lineageTag: 89d28dd5-2632-37cf-1ae6-50bbc234e44d
+
+	column week
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3bf4a890-d883-b5a5-5b4f-1c7304bdf476
+		summarizeBy: none
+		sourceColumn: week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column agent_id
+		dataType: string
+		lineageTag: fe700f35-608c-f58e-eb1c-f8188ac49de6
+		summarizeBy: none
+		sourceColumn: agent_id
+
+		annotation SummarizationSetBy = User
+
+	column scheduled_min
+		dataType: int64
+		formatString: #,0
+		lineageTag: ee7ad6f8-c562-40fa-3e71-75b98c928aea
+		summarizeBy: sum
+		sourceColumn: scheduled_min
+
+		annotation SummarizationSetBy = User
+
+	column adherent_min
+		dataType: int64
+		formatString: #,0
+		lineageTag: e92246e9-585b-20eb-9f14-7fbffc1d8560
+		summarizeBy: sum
+		sourceColumn: adherent_min
+
+		annotation SummarizationSetBy = User
+
+	partition Adherence = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/adherence_weekly.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"week", type date}, {"agent_id", type text}, {"scheduled_min", Int64.Type}, {"adherent_min", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

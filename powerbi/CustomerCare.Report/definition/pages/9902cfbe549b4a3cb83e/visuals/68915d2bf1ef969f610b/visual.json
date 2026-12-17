@@ -1,0 +1,189 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "68915d2bf1ef969f610b",
+  "position": {
+    "x": 24,
+    "y": 470,
+    "z": 11000,
+    "height": 238,
+    "width": 1232,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "Brand"
+                }
+              },
+              "queryRef": "Brands.Brand",
+              "nativeQueryRef": "Brand"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervals"
+                    }
+                  },
+                  "Property": "Contacts Offered"
+                }
+              },
+              "queryRef": "Intervals.Contacts Offered",
+              "nativeQueryRef": "Contacts Offered"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervals"
+                    }
+                  },
+                  "Property": "Contacts YoY"
+                }
+              },
+              "queryRef": "Intervals.Contacts YoY",
+              "nativeQueryRef": "Contacts YoY"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervals"
+                    }
+                  },
+                  "Property": "Service Level"
+                }
+              },
+              "queryRef": "Intervals.Service Level",
+              "nativeQueryRef": "Service Level"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervals"
+                    }
+                  },
+                  "Property": "Abandon Rate"
+                }
+              },
+              "queryRef": "Intervals.Abandon Rate",
+              "nativeQueryRef": "Abandon Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervals"
+                    }
+                  },
+                  "Property": "ASA (sec)"
+                }
+              },
+              "queryRef": "Intervals.ASA (sec)",
+              "nativeQueryRef": "ASA (sec)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Intervals"
+                    }
+                  },
+                  "Property": "AHT (sec)"
+                }
+              },
+              "queryRef": "Intervals.AHT (sec)",
+              "nativeQueryRef": "AHT (sec)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reasons"
+                    }
+                  },
+                  "Property": "First Contact Resolution"
+                }
+              },
+              "queryRef": "Reasons.First Contact Resolution",
+              "nativeQueryRef": "First Contact Resolution"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Reasons"
+                    }
+                  },
+                  "Property": "CSAT"
+                }
+              },
+              "queryRef": "Reasons.CSAT",
+              "nativeQueryRef": "CSAT"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Intervals"
+                  }
+                },
+                "Property": "Contacts Offered"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Brand scorecard (all dates in view)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
