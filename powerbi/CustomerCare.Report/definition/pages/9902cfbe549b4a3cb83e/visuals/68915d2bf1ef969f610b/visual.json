@@ -51,20 +51,6 @@
                       "Entity": "Intervals"
                     }
                   },
-                  "Property": "Contacts YoY"
-                }
-              },
-              "queryRef": "Intervals.Contacts YoY",
-              "nativeQueryRef": "Contacts YoY"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Intervals"
-                    }
-                  },
                   "Property": "Service Level"
                 }
               },
