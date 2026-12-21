@@ -46643,3 +46643,444 @@ date,brand,channel,reason,contacts,resolved_first_contact,surveys,satisfied
 2026-12-13,Scree,email,Order change or cancel,7,6,0,0
 2026-12-13,Scree,email,Promo & pricing,3,3,0,0
 2026-12-13,Scree,email,Website & account,3,2,1,1
+2026-12-14,Larchwood,phone,Order status,438,394,58,38
+2026-12-14,Larchwood,phone,Returns & exchanges,218,154,23,11
+2026-12-14,Larchwood,phone,Product question,166,164,24,20
+2026-12-14,Larchwood,phone,Warranty claim,111,55,10,5
+2026-12-14,Larchwood,phone,Order change or cancel,85,70,13,11
+2026-12-14,Larchwood,phone,Promo & pricing,55,46,4,1
+2026-12-14,Larchwood,phone,Website & account,48,40,8,4
+2026-12-14,Larchwood,chat,Order status,364,333,53,38
+2026-12-14,Larchwood,chat,Returns & exchanges,171,130,19,11
+2026-12-14,Larchwood,chat,Product question,116,109,9,7
+2026-12-14,Larchwood,chat,Warranty claim,81,45,8,4
+2026-12-14,Larchwood,chat,Order change or cancel,67,59,3,3
+2026-12-14,Larchwood,chat,Promo & pricing,59,50,3,2
+2026-12-14,Larchwood,chat,Website & account,59,46,4,4
+2026-12-14,Larchwood,email,Order status,237,216,27,20
+2026-12-14,Larchwood,email,Returns & exchanges,110,84,15,8
+2026-12-14,Larchwood,email,Product question,72,69,7,6
+2026-12-14,Larchwood,email,Warranty claim,52,21,12,4
+2026-12-14,Larchwood,email,Order change or cancel,33,28,7,7
+2026-12-14,Larchwood,email,Promo & pricing,39,33,5,4
+2026-12-14,Larchwood,email,Website & account,28,23,7,6
+2026-12-14,Tidepool,phone,Order status,139,129,18,10
+2026-12-14,Tidepool,phone,Returns & exchanges,60,42,9,4
+2026-12-14,Tidepool,phone,Product question,48,44,5,5
+2026-12-14,Tidepool,phone,Warranty claim,31,23,5,1
+2026-12-14,Tidepool,phone,Order change or cancel,20,17,2,2
+2026-12-14,Tidepool,phone,Promo & pricing,22,16,5,2
+2026-12-14,Tidepool,phone,Website & account,18,15,3,2
+2026-12-14,Tidepool,chat,Order status,117,105,15,8
+2026-12-14,Tidepool,chat,Returns & exchanges,42,28,6,5
+2026-12-14,Tidepool,chat,Product question,37,34,6,3
+2026-12-14,Tidepool,chat,Warranty claim,24,13,3,2
+2026-12-14,Tidepool,chat,Order change or cancel,24,20,1,1
+2026-12-14,Tidepool,chat,Promo & pricing,15,12,3,2
+2026-12-14,Tidepool,chat,Website & account,13,10,2,1
+2026-12-14,Tidepool,email,Order status,71,67,14,12
+2026-12-14,Tidepool,email,Returns & exchanges,32,24,4,3
+2026-12-14,Tidepool,email,Product question,21,20,2,2
+2026-12-14,Tidepool,email,Warranty claim,15,7,2,0
+2026-12-14,Tidepool,email,Order change or cancel,10,8,1,1
+2026-12-14,Tidepool,email,Promo & pricing,17,16,4,2
+2026-12-14,Tidepool,email,Website & account,7,5,0,0
+2026-12-14,Scree,phone,Order status,152,134,17,6
+2026-12-14,Scree,phone,Returns & exchanges,71,50,5,2
+2026-12-14,Scree,phone,Product question,43,39,3,2
+2026-12-14,Scree,phone,Warranty claim,24,15,1,0
+2026-12-14,Scree,phone,Order change or cancel,23,20,4,1
+2026-12-14,Scree,phone,Promo & pricing,31,23,5,4
+2026-12-14,Scree,phone,Website & account,16,11,1,1
+2026-12-14,Scree,chat,Order status,124,111,13,8
+2026-12-14,Scree,chat,Returns & exchanges,56,41,8,6
+2026-12-14,Scree,chat,Product question,39,35,5,4
+2026-12-14,Scree,chat,Warranty claim,25,13,4,1
+2026-12-14,Scree,chat,Order change or cancel,26,21,4,2
+2026-12-14,Scree,chat,Promo & pricing,13,13,2,1
+2026-12-14,Scree,chat,Website & account,11,8,3,0
+2026-12-14,Scree,email,Order status,86,72,12,8
+2026-12-14,Scree,email,Returns & exchanges,50,37,3,2
+2026-12-14,Scree,email,Product question,26,25,7,6
+2026-12-14,Scree,email,Warranty claim,11,4,1,1
+2026-12-14,Scree,email,Order change or cancel,9,9,4,2
+2026-12-14,Scree,email,Promo & pricing,11,11,0,0
+2026-12-14,Scree,email,Website & account,13,9,0,0
+2026-12-15,Larchwood,phone,Order status,338,301,40,34
+2026-12-15,Larchwood,phone,Returns & exchanges,132,102,14,12
+2026-12-15,Larchwood,phone,Product question,117,106,15,8
+2026-12-15,Larchwood,phone,Warranty claim,74,38,7,5
+2026-12-15,Larchwood,phone,Order change or cancel,78,58,11,9
+2026-12-15,Larchwood,phone,Promo & pricing,37,33,3,3
+2026-12-15,Larchwood,phone,Website & account,49,41,5,5
+2026-12-15,Larchwood,chat,Order status,301,263,40,29
+2026-12-15,Larchwood,chat,Returns & exchanges,142,114,11,9
+2026-12-15,Larchwood,chat,Product question,96,90,15,14
+2026-12-15,Larchwood,chat,Warranty claim,59,39,8,3
+2026-12-15,Larchwood,chat,Order change or cancel,59,47,7,4
+2026-12-15,Larchwood,chat,Promo & pricing,41,29,6,6
+2026-12-15,Larchwood,chat,Website & account,36,26,8,6
+2026-12-15,Larchwood,email,Order status,253,226,31,23
+2026-12-15,Larchwood,email,Returns & exchanges,96,66,8,6
+2026-12-15,Larchwood,email,Product question,78,74,11,9
+2026-12-15,Larchwood,email,Warranty claim,38,27,7,3
+2026-12-15,Larchwood,email,Order change or cancel,41,36,5,5
+2026-12-15,Larchwood,email,Promo & pricing,38,33,6,4
+2026-12-15,Larchwood,email,Website & account,34,30,5,2
+2026-12-15,Tidepool,phone,Order status,116,105,11,9
+2026-12-15,Tidepool,phone,Returns & exchanges,56,44,6,5
+2026-12-15,Tidepool,phone,Product question,40,36,6,4
+2026-12-15,Tidepool,phone,Warranty claim,20,9,5,3
+2026-12-15,Tidepool,phone,Order change or cancel,26,23,1,1
+2026-12-15,Tidepool,phone,Promo & pricing,17,15,0,0
+2026-12-15,Tidepool,phone,Website & account,22,21,4,3
+2026-12-15,Tidepool,chat,Order status,108,93,11,6
+2026-12-15,Tidepool,chat,Returns & exchanges,33,22,3,2
+2026-12-15,Tidepool,chat,Product question,36,34,2,2
+2026-12-15,Tidepool,chat,Warranty claim,18,10,2,2
+2026-12-15,Tidepool,chat,Order change or cancel,17,13,2,2
+2026-12-15,Tidepool,chat,Promo & pricing,6,4,1,1
+2026-12-15,Tidepool,chat,Website & account,17,13,3,2
+2026-12-15,Tidepool,email,Order status,80,69,8,7
+2026-12-15,Tidepool,email,Returns & exchanges,41,31,5,2
+2026-12-15,Tidepool,email,Product question,27,24,6,6
+2026-12-15,Tidepool,email,Warranty claim,19,9,4,3
+2026-12-15,Tidepool,email,Order change or cancel,14,9,3,1
+2026-12-15,Tidepool,email,Promo & pricing,7,6,0,0
+2026-12-15,Tidepool,email,Website & account,7,6,0,0
+2026-12-15,Scree,phone,Order status,105,88,16,8
+2026-12-15,Scree,phone,Returns & exchanges,60,40,12,7
+2026-12-15,Scree,phone,Product question,50,45,13,12
+2026-12-15,Scree,phone,Warranty claim,28,12,3,2
+2026-12-15,Scree,phone,Order change or cancel,16,13,3,3
+2026-12-15,Scree,phone,Promo & pricing,10,9,0,0
+2026-12-15,Scree,phone,Website & account,19,17,4,2
+2026-12-15,Scree,chat,Order status,108,96,10,9
+2026-12-15,Scree,chat,Returns & exchanges,50,39,2,1
+2026-12-15,Scree,chat,Product question,39,37,5,3
+2026-12-15,Scree,chat,Warranty claim,19,11,2,2
+2026-12-15,Scree,chat,Order change or cancel,20,17,3,3
+2026-12-15,Scree,chat,Promo & pricing,16,16,0,0
+2026-12-15,Scree,chat,Website & account,11,11,0,0
+2026-12-15,Scree,email,Order status,68,60,7,5
+2026-12-15,Scree,email,Returns & exchanges,37,26,5,3
+2026-12-15,Scree,email,Product question,29,28,4,4
+2026-12-15,Scree,email,Warranty claim,11,6,0,0
+2026-12-15,Scree,email,Order change or cancel,8,8,0,0
+2026-12-15,Scree,email,Promo & pricing,6,5,0,0
+2026-12-15,Scree,email,Website & account,6,4,1,0
+2026-12-16,Larchwood,phone,Order status,309,269,29,26
+2026-12-16,Larchwood,phone,Returns & exchanges,131,99,17,9
+2026-12-16,Larchwood,phone,Product question,102,94,16,12
+2026-12-16,Larchwood,phone,Warranty claim,56,33,7,4
+2026-12-16,Larchwood,phone,Order change or cancel,61,48,8,7
+2026-12-16,Larchwood,phone,Promo & pricing,49,43,3,3
+2026-12-16,Larchwood,phone,Website & account,47,35,6,3
+2026-12-16,Larchwood,chat,Order status,245,218,35,28
+2026-12-16,Larchwood,chat,Returns & exchanges,112,86,17,12
+2026-12-16,Larchwood,chat,Product question,96,88,15,11
+2026-12-16,Larchwood,chat,Warranty claim,57,31,7,4
+2026-12-16,Larchwood,chat,Order change or cancel,45,39,5,4
+2026-12-16,Larchwood,chat,Promo & pricing,41,35,5,2
+2026-12-16,Larchwood,chat,Website & account,34,30,1,0
+2026-12-16,Larchwood,email,Order status,203,185,23,20
+2026-12-16,Larchwood,email,Returns & exchanges,92,70,10,8
+2026-12-16,Larchwood,email,Product question,61,57,7,6
+2026-12-16,Larchwood,email,Warranty claim,36,26,6,4
+2026-12-16,Larchwood,email,Order change or cancel,38,30,3,3
+2026-12-16,Larchwood,email,Promo & pricing,27,20,4,4
+2026-12-16,Larchwood,email,Website & account,21,17,2,2
+2026-12-16,Tidepool,phone,Order status,128,113,13,7
+2026-12-16,Tidepool,phone,Returns & exchanges,49,31,7,5
+2026-12-16,Tidepool,phone,Product question,54,47,7,7
+2026-12-16,Tidepool,phone,Warranty claim,31,13,3,1
+2026-12-16,Tidepool,phone,Order change or cancel,23,16,5,5
+2026-12-16,Tidepool,phone,Promo & pricing,16,15,1,1
+2026-12-16,Tidepool,phone,Website & account,19,12,3,3
+2026-12-16,Tidepool,chat,Order status,91,81,8,7
+2026-12-16,Tidepool,chat,Returns & exchanges,46,40,7,7
+2026-12-16,Tidepool,chat,Product question,37,37,7,7
+2026-12-16,Tidepool,chat,Warranty claim,15,5,5,4
+2026-12-16,Tidepool,chat,Order change or cancel,24,22,2,2
+2026-12-16,Tidepool,chat,Promo & pricing,18,17,3,3
+2026-12-16,Tidepool,chat,Website & account,19,19,0,0
+2026-12-16,Tidepool,email,Order status,62,58,8,8
+2026-12-16,Tidepool,email,Returns & exchanges,39,31,3,3
+2026-12-16,Tidepool,email,Product question,22,20,3,3
+2026-12-16,Tidepool,email,Warranty claim,12,8,1,1
+2026-12-16,Tidepool,email,Order change or cancel,10,7,0,0
+2026-12-16,Tidepool,email,Promo & pricing,17,16,1,1
+2026-12-16,Tidepool,email,Website & account,12,8,0,0
+2026-12-16,Scree,phone,Order status,138,122,23,18
+2026-12-16,Scree,phone,Returns & exchanges,54,40,7,5
+2026-12-16,Scree,phone,Product question,31,29,5,4
+2026-12-16,Scree,phone,Warranty claim,29,17,3,2
+2026-12-16,Scree,phone,Order change or cancel,18,11,2,2
+2026-12-16,Scree,phone,Promo & pricing,19,17,2,2
+2026-12-16,Scree,phone,Website & account,20,15,4,2
+2026-12-16,Scree,chat,Order status,97,90,11,10
+2026-12-16,Scree,chat,Returns & exchanges,57,39,4,4
+2026-12-16,Scree,chat,Product question,30,28,2,2
+2026-12-16,Scree,chat,Warranty claim,25,11,0,0
+2026-12-16,Scree,chat,Order change or cancel,9,8,2,1
+2026-12-16,Scree,chat,Promo & pricing,15,10,1,1
+2026-12-16,Scree,chat,Website & account,13,10,2,2
+2026-12-16,Scree,email,Order status,75,71,11,9
+2026-12-16,Scree,email,Returns & exchanges,32,23,0,0
+2026-12-16,Scree,email,Product question,30,28,3,2
+2026-12-16,Scree,email,Warranty claim,16,7,1,1
+2026-12-16,Scree,email,Order change or cancel,11,9,1,0
+2026-12-16,Scree,email,Promo & pricing,6,5,1,1
+2026-12-16,Scree,email,Website & account,9,6,1,1
+2026-12-17,Larchwood,phone,Order status,331,293,42,34
+2026-12-17,Larchwood,phone,Returns & exchanges,141,110,13,10
+2026-12-17,Larchwood,phone,Product question,110,104,7,6
+2026-12-17,Larchwood,phone,Warranty claim,65,41,6,3
+2026-12-17,Larchwood,phone,Order change or cancel,46,39,4,4
+2026-12-17,Larchwood,phone,Promo & pricing,55,51,10,8
+2026-12-17,Larchwood,phone,Website & account,49,34,5,4
+2026-12-17,Larchwood,chat,Order status,229,204,25,21
+2026-12-17,Larchwood,chat,Returns & exchanges,108,80,16,16
+2026-12-17,Larchwood,chat,Product question,82,74,10,9
+2026-12-17,Larchwood,chat,Warranty claim,48,24,6,4
+2026-12-17,Larchwood,chat,Order change or cancel,43,36,3,1
+2026-12-17,Larchwood,chat,Promo & pricing,27,19,4,1
+2026-12-17,Larchwood,chat,Website & account,31,25,4,4
+2026-12-17,Larchwood,email,Order status,191,172,24,16
+2026-12-17,Larchwood,email,Returns & exchanges,82,54,6,3
+2026-12-17,Larchwood,email,Product question,63,61,9,8
+2026-12-17,Larchwood,email,Warranty claim,47,21,9,8
+2026-12-17,Larchwood,email,Order change or cancel,40,34,1,0
+2026-12-17,Larchwood,email,Promo & pricing,24,18,3,1
+2026-12-17,Larchwood,email,Website & account,26,22,3,3
+2026-12-17,Tidepool,phone,Order status,110,99,13,11
+2026-12-17,Tidepool,phone,Returns & exchanges,46,35,7,6
+2026-12-17,Tidepool,phone,Product question,33,31,5,3
+2026-12-17,Tidepool,phone,Warranty claim,15,9,1,0
+2026-12-17,Tidepool,phone,Order change or cancel,16,14,3,2
+2026-12-17,Tidepool,phone,Promo & pricing,14,11,1,0
+2026-12-17,Tidepool,phone,Website & account,17,15,0,0
+2026-12-17,Tidepool,chat,Order status,98,93,12,12
+2026-12-17,Tidepool,chat,Returns & exchanges,45,31,7,6
+2026-12-17,Tidepool,chat,Product question,25,25,1,1
+2026-12-17,Tidepool,chat,Warranty claim,28,15,5,3
+2026-12-17,Tidepool,chat,Order change or cancel,17,13,4,3
+2026-12-17,Tidepool,chat,Promo & pricing,13,11,1,1
+2026-12-17,Tidepool,chat,Website & account,14,9,1,1
+2026-12-17,Tidepool,email,Order status,47,42,5,4
+2026-12-17,Tidepool,email,Returns & exchanges,27,17,2,1
+2026-12-17,Tidepool,email,Product question,25,23,4,4
+2026-12-17,Tidepool,email,Warranty claim,23,10,3,0
+2026-12-17,Tidepool,email,Order change or cancel,16,12,3,3
+2026-12-17,Tidepool,email,Promo & pricing,15,12,2,2
+2026-12-17,Tidepool,email,Website & account,11,10,2,0
+2026-12-17,Scree,phone,Order status,137,124,9,7
+2026-12-17,Scree,phone,Returns & exchanges,47,30,4,3
+2026-12-17,Scree,phone,Product question,47,43,8,8
+2026-12-17,Scree,phone,Warranty claim,24,18,3,3
+2026-12-17,Scree,phone,Order change or cancel,22,20,1,1
+2026-12-17,Scree,phone,Promo & pricing,24,20,2,1
+2026-12-17,Scree,phone,Website & account,13,10,2,1
+2026-12-17,Scree,chat,Order status,95,91,15,14
+2026-12-17,Scree,chat,Returns & exchanges,48,41,6,3
+2026-12-17,Scree,chat,Product question,28,27,3,3
+2026-12-17,Scree,chat,Warranty claim,24,12,5,3
+2026-12-17,Scree,chat,Order change or cancel,12,9,1,1
+2026-12-17,Scree,chat,Promo & pricing,13,10,3,2
+2026-12-17,Scree,chat,Website & account,7,3,0,0
+2026-12-17,Scree,email,Order status,58,52,3,3
+2026-12-17,Scree,email,Returns & exchanges,29,22,3,2
+2026-12-17,Scree,email,Product question,14,12,3,1
+2026-12-17,Scree,email,Warranty claim,12,8,1,0
+2026-12-17,Scree,email,Order change or cancel,19,15,1,1
+2026-12-17,Scree,email,Promo & pricing,10,8,1,1
+2026-12-17,Scree,email,Website & account,4,3,0,0
+2026-12-18,Larchwood,phone,Order status,294,265,32,27
+2026-12-18,Larchwood,phone,Returns & exchanges,136,100,20,14
+2026-12-18,Larchwood,phone,Product question,101,99,15,10
+2026-12-18,Larchwood,phone,Warranty claim,69,35,12,7
+2026-12-18,Larchwood,phone,Order change or cancel,44,38,4,4
+2026-12-18,Larchwood,phone,Promo & pricing,44,39,6,3
+2026-12-18,Larchwood,phone,Website & account,50,41,9,7
+2026-12-18,Larchwood,chat,Order status,282,259,43,33
+2026-12-18,Larchwood,chat,Returns & exchanges,129,98,20,13
+2026-12-18,Larchwood,chat,Product question,89,82,10,8
+2026-12-18,Larchwood,chat,Warranty claim,53,26,5,3
+2026-12-18,Larchwood,chat,Order change or cancel,31,28,4,4
+2026-12-18,Larchwood,chat,Promo & pricing,52,43,8,5
+2026-12-18,Larchwood,chat,Website & account,27,22,1,1
+2026-12-18,Larchwood,email,Order status,129,116,13,10
+2026-12-18,Larchwood,email,Returns & exchanges,64,43,11,6
+2026-12-18,Larchwood,email,Product question,71,66,10,6
+2026-12-18,Larchwood,email,Warranty claim,43,20,5,4
+2026-12-18,Larchwood,email,Order change or cancel,34,26,2,1
+2026-12-18,Larchwood,email,Promo & pricing,25,22,5,4
+2026-12-18,Larchwood,email,Website & account,20,14,1,1
+2026-12-18,Tidepool,phone,Order status,97,90,7,3
+2026-12-18,Tidepool,phone,Returns & exchanges,38,27,5,3
+2026-12-18,Tidepool,phone,Product question,28,26,2,2
+2026-12-18,Tidepool,phone,Warranty claim,28,17,4,3
+2026-12-18,Tidepool,phone,Order change or cancel,15,15,1,1
+2026-12-18,Tidepool,phone,Promo & pricing,15,12,2,2
+2026-12-18,Tidepool,phone,Website & account,6,2,0,0
+2026-12-18,Tidepool,chat,Order status,77,69,9,9
+2026-12-18,Tidepool,chat,Returns & exchanges,43,33,7,2
+2026-12-18,Tidepool,chat,Product question,29,27,5,5
+2026-12-18,Tidepool,chat,Warranty claim,16,5,3,2
+2026-12-18,Tidepool,chat,Order change or cancel,11,9,1,1
+2026-12-18,Tidepool,chat,Promo & pricing,14,11,1,0
+2026-12-18,Tidepool,chat,Website & account,7,5,1,1
+2026-12-18,Tidepool,email,Order status,50,45,4,3
+2026-12-18,Tidepool,email,Returns & exchanges,33,23,4,1
+2026-12-18,Tidepool,email,Product question,17,16,1,1
+2026-12-18,Tidepool,email,Warranty claim,11,6,1,1
+2026-12-18,Tidepool,email,Order change or cancel,8,3,1,1
+2026-12-18,Tidepool,email,Promo & pricing,9,9,2,2
+2026-12-18,Tidepool,email,Website & account,8,6,0,0
+2026-12-18,Scree,phone,Order status,111,98,17,13
+2026-12-18,Scree,phone,Returns & exchanges,41,30,2,1
+2026-12-18,Scree,phone,Product question,47,42,5,5
+2026-12-18,Scree,phone,Warranty claim,23,16,2,1
+2026-12-18,Scree,phone,Order change or cancel,15,11,2,2
+2026-12-18,Scree,phone,Promo & pricing,13,11,2,2
+2026-12-18,Scree,phone,Website & account,16,12,1,1
+2026-12-18,Scree,chat,Order status,73,65,13,9
+2026-12-18,Scree,chat,Returns & exchanges,43,29,6,5
+2026-12-18,Scree,chat,Product question,23,22,4,4
+2026-12-18,Scree,chat,Warranty claim,15,5,2,2
+2026-12-18,Scree,chat,Order change or cancel,20,17,0,0
+2026-12-18,Scree,chat,Promo & pricing,9,6,1,0
+2026-12-18,Scree,chat,Website & account,13,9,1,0
+2026-12-18,Scree,email,Order status,71,66,10,9
+2026-12-18,Scree,email,Returns & exchanges,29,21,2,1
+2026-12-18,Scree,email,Product question,25,23,3,1
+2026-12-18,Scree,email,Warranty claim,13,8,1,0
+2026-12-18,Scree,email,Order change or cancel,13,9,3,2
+2026-12-18,Scree,email,Promo & pricing,10,9,1,1
+2026-12-18,Scree,email,Website & account,9,8,1,1
+2026-12-19,Larchwood,phone,Order status,202,179,24,18
+2026-12-19,Larchwood,phone,Returns & exchanges,91,65,7,4
+2026-12-19,Larchwood,phone,Product question,66,59,10,8
+2026-12-19,Larchwood,phone,Warranty claim,42,22,5,3
+2026-12-19,Larchwood,phone,Order change or cancel,29,22,3,3
+2026-12-19,Larchwood,phone,Promo & pricing,26,22,1,1
+2026-12-19,Larchwood,phone,Website & account,22,18,2,1
+2026-12-19,Larchwood,chat,Order status,144,130,18,14
+2026-12-19,Larchwood,chat,Returns & exchanges,76,53,6,4
+2026-12-19,Larchwood,chat,Product question,60,54,11,10
+2026-12-19,Larchwood,chat,Warranty claim,30,13,4,4
+2026-12-19,Larchwood,chat,Order change or cancel,24,20,2,2
+2026-12-19,Larchwood,chat,Promo & pricing,22,21,1,1
+2026-12-19,Larchwood,chat,Website & account,22,12,2,2
+2026-12-19,Larchwood,email,Order status,92,80,11,9
+2026-12-19,Larchwood,email,Returns & exchanges,51,39,7,5
+2026-12-19,Larchwood,email,Product question,31,29,5,4
+2026-12-19,Larchwood,email,Warranty claim,18,11,1,0
+2026-12-19,Larchwood,email,Order change or cancel,18,13,1,1
+2026-12-19,Larchwood,email,Promo & pricing,14,12,0,0
+2026-12-19,Larchwood,email,Website & account,16,11,0,0
+2026-12-19,Tidepool,phone,Order status,45,43,4,4
+2026-12-19,Tidepool,phone,Returns & exchanges,31,24,3,3
+2026-12-19,Tidepool,phone,Product question,28,27,2,2
+2026-12-19,Tidepool,phone,Warranty claim,19,13,2,1
+2026-12-19,Tidepool,phone,Order change or cancel,14,12,1,1
+2026-12-19,Tidepool,phone,Promo & pricing,9,9,1,1
+2026-12-19,Tidepool,phone,Website & account,6,5,0,0
+2026-12-19,Tidepool,chat,Order status,48,43,3,3
+2026-12-19,Tidepool,chat,Returns & exchanges,25,21,3,2
+2026-12-19,Tidepool,chat,Product question,16,15,3,3
+2026-12-19,Tidepool,chat,Warranty claim,7,3,1,1
+2026-12-19,Tidepool,chat,Order change or cancel,3,3,0,0
+2026-12-19,Tidepool,chat,Promo & pricing,3,3,0,0
+2026-12-19,Tidepool,chat,Website & account,6,4,0,0
+2026-12-19,Tidepool,email,Order status,35,33,4,4
+2026-12-19,Tidepool,email,Returns & exchanges,15,11,2,2
+2026-12-19,Tidepool,email,Product question,10,9,0,0
+2026-12-19,Tidepool,email,Warranty claim,5,3,1,0
+2026-12-19,Tidepool,email,Order change or cancel,5,4,0,0
+2026-12-19,Tidepool,email,Promo & pricing,7,6,0,0
+2026-12-19,Tidepool,email,Website & account,5,3,0,0
+2026-12-19,Scree,phone,Order status,46,41,10,9
+2026-12-19,Scree,phone,Returns & exchanges,31,22,4,3
+2026-12-19,Scree,phone,Product question,17,17,2,1
+2026-12-19,Scree,phone,Warranty claim,9,3,0,0
+2026-12-19,Scree,phone,Order change or cancel,10,6,2,2
+2026-12-19,Scree,phone,Promo & pricing,7,7,0,0
+2026-12-19,Scree,phone,Website & account,5,4,2,2
+2026-12-19,Scree,chat,Order status,49,45,5,5
+2026-12-19,Scree,chat,Returns & exchanges,32,24,3,3
+2026-12-19,Scree,chat,Product question,21,18,2,2
+2026-12-19,Scree,chat,Warranty claim,5,1,0,0
+2026-12-19,Scree,chat,Order change or cancel,10,9,1,1
+2026-12-19,Scree,chat,Promo & pricing,6,4,0,0
+2026-12-19,Scree,chat,Website & account,9,8,2,1
+2026-12-19,Scree,email,Order status,28,23,3,2
+2026-12-19,Scree,email,Returns & exchanges,14,13,1,1
+2026-12-19,Scree,email,Product question,13,12,3,2
+2026-12-19,Scree,email,Warranty claim,10,4,1,1
+2026-12-19,Scree,email,Order change or cancel,3,3,0,0
+2026-12-19,Scree,email,Promo & pricing,3,3,0,0
+2026-12-19,Scree,email,Website & account,6,6,0,0
+2026-12-20,Larchwood,phone,Order status,117,99,18,14
+2026-12-20,Larchwood,phone,Returns & exchanges,67,51,8,7
+2026-12-20,Larchwood,phone,Product question,55,47,8,8
+2026-12-20,Larchwood,phone,Warranty claim,27,12,4,1
+2026-12-20,Larchwood,phone,Order change or cancel,23,19,4,4
+2026-12-20,Larchwood,phone,Promo & pricing,20,19,1,1
+2026-12-20,Larchwood,phone,Website & account,16,12,6,5
+2026-12-20,Larchwood,chat,Order status,137,125,20,19
+2026-12-20,Larchwood,chat,Returns & exchanges,52,41,6,5
+2026-12-20,Larchwood,chat,Product question,49,46,4,2
+2026-12-20,Larchwood,chat,Warranty claim,24,7,2,1
+2026-12-20,Larchwood,chat,Order change or cancel,23,20,2,2
+2026-12-20,Larchwood,chat,Promo & pricing,24,22,2,2
+2026-12-20,Larchwood,chat,Website & account,9,8,2,1
+2026-12-20,Larchwood,email,Order status,79,72,12,7
+2026-12-20,Larchwood,email,Returns & exchanges,37,31,4,2
+2026-12-20,Larchwood,email,Product question,44,43,4,2
+2026-12-20,Larchwood,email,Warranty claim,12,3,1,1
+2026-12-20,Larchwood,email,Order change or cancel,15,11,2,2
+2026-12-20,Larchwood,email,Promo & pricing,9,8,3,3
+2026-12-20,Larchwood,email,Website & account,8,6,1,1
+2026-12-20,Tidepool,phone,Order status,50,47,5,5
+2026-12-20,Tidepool,phone,Returns & exchanges,19,13,4,2
+2026-12-20,Tidepool,phone,Product question,14,13,1,1
+2026-12-20,Tidepool,phone,Warranty claim,9,5,0,0
+2026-12-20,Tidepool,phone,Order change or cancel,6,4,0,0
+2026-12-20,Tidepool,phone,Promo & pricing,8,8,1,1
+2026-12-20,Tidepool,phone,Website & account,4,3,1,0
+2026-12-20,Tidepool,chat,Order status,24,23,3,3
+2026-12-20,Tidepool,chat,Returns & exchanges,18,16,3,2
+2026-12-20,Tidepool,chat,Product question,13,9,0,0
+2026-12-20,Tidepool,chat,Warranty claim,2,2,0,0
+2026-12-20,Tidepool,chat,Order change or cancel,10,9,1,1
+2026-12-20,Tidepool,chat,Promo & pricing,5,4,2,1
+2026-12-20,Tidepool,chat,Website & account,6,5,1,1
+2026-12-20,Tidepool,email,Order status,32,26,4,2
+2026-12-20,Tidepool,email,Returns & exchanges,14,9,1,1
+2026-12-20,Tidepool,email,Product question,9,8,1,1
+2026-12-20,Tidepool,email,Warranty claim,6,4,1,0
+2026-12-20,Tidepool,email,Order change or cancel,3,3,1,1
+2026-12-20,Tidepool,email,Promo & pricing,5,5,0,0
+2026-12-20,Tidepool,email,Website & account,7,7,0,0
+2026-12-20,Scree,phone,Order status,49,44,5,3
+2026-12-20,Scree,phone,Returns & exchanges,25,20,2,2
+2026-12-20,Scree,phone,Product question,19,19,1,1
+2026-12-20,Scree,phone,Warranty claim,8,6,0,0
+2026-12-20,Scree,phone,Order change or cancel,9,5,2,2
+2026-12-20,Scree,phone,Promo & pricing,6,4,1,1
+2026-12-20,Scree,phone,Website & account,7,5,1,1
+2026-12-20,Scree,chat,Order status,45,39,3,3
+2026-12-20,Scree,chat,Returns & exchanges,21,18,2,1
+2026-12-20,Scree,chat,Product question,17,17,4,3
+2026-12-20,Scree,chat,Warranty claim,6,3,0,0
+2026-12-20,Scree,chat,Order change or cancel,7,6,0,0
+2026-12-20,Scree,chat,Promo & pricing,6,4,1,1
+2026-12-20,Scree,chat,Website & account,9,6,0,0
+2026-12-20,Scree,email,Order status,27,22,4,3
+2026-12-20,Scree,email,Returns & exchanges,12,8,2,2
+2026-12-20,Scree,email,Product question,3,3,0,0
+2026-12-20,Scree,email,Warranty claim,7,3,1,0
+2026-12-20,Scree,email,Order change or cancel,6,5,0,0
+2026-12-20,Scree,email,Promo & pricing,5,5,0,0
+2026-12-20,Scree,email,Website & account,4,2,0,0
